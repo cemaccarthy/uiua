@@ -164,7 +164,8 @@ input[type=range]{accent-color:var(--acc);width:120px}
 #prims td.nm{font:12.5px var(--mono);white-space:nowrap;padding-right:12px}
 #pq{width:100%;margin:8px 0 4px;font:13px Inter,system-ui,sans-serif;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
 #loading{color:var(--mute)}
-@media(max-width:700px){#bFmt,#bDl{font-size:0;gap:0;padding:6px 8px}header{gap:4px;padding-left:8px;padding-right:8px}#fname{min-width:0;flex:1 1 60px}#status{display:none}#gb button{width:29px}}
+#bGb[aria-pressed=true]{color:var(--acc)}
+@media(max-width:700px){#bGb,#bFmt,#bDl{font-size:0;gap:0;padding:6px 8px}header{gap:4px;padding-left:8px;padding-right:8px}#fname{min-width:0;flex:1 1 60px}#status{display:none}#gb button{width:29px}}
 </style>
 </head>
 <body>
@@ -174,6 +175,7 @@ input[type=range]{accent-color:var(--acc);width:120px}
   <span class="brand">Uiua Coder Pro</span>
   <input id="fname" value="main.ua" spellcheck="false" aria-label="File name">
   <span id="status"><span id="loading">Loading Uiua…</span></span>
+  <button id="bGb" data-q="1" title="Show or hide the glyph bar (Alt+G)" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h2M11 9h2M15 9h2M7 13h2M11 13h2M15 13h2"/></svg>Glyphs</button>
   <button id="bFmt" title="Format: turn names into glyphs (Alt+F)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg>Format</button>
   <button id="bDl" title="Save to your device (Ctrl+S)"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Save</button>
   <button id="bRun" data-q="1" class="primary" title="Run (Ctrl+Enter)"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>Run</button>
@@ -232,7 +234,7 @@ input[type=range]{accent-color:var(--acc);width:120px}
     <p>Press <b>Run</b> (or <kbd class="k">M+Enter</kbd>). It becomes <b>Stop</b> while a program runs. Whatever is left on the stack is shown below the editor, top of the stack last. The box under the output supplies text for <code>&amp;sc</code>, one line each time it is called.</p>
     <h4>Typing glyphs</h4>
     <ul><li>Type a primitive's name, such as <code>range</code>, <code>reverse</code> or <code>rows</code>, and it turns into its glyph (⇡ ⇌ ≡) when you run or press <b>Format</b> (<kbd class="k">Alt+F</kbd>). The first few letters are enough when they are unambiguous.</li>
-    <li>Or click a glyph in the glyph bar above the editor. Hover over one to see its name and what it does. Colours show the kind: <span class="p1">monadic</span>, <span class="p2">dyadic</span>, <span class="m1">modifiers</span>, <span class="m2">two-function modifiers</span> and <span class="p0">constants</span>.</li>
+    <li>Or click a glyph in the glyph bar above the editor. Hide or show the bar with the <b>Glyphs</b> button at the top (<kbd class="k">Alt+G</kbd>). Hover over one to see its name and what it does. Colours show the kind: <span class="p1">monadic</span>, <span class="p2">dyadic</span>, <span class="m1">modifiers</span>, <span class="m2">two-function modifiers</span> and <span class="p0">constants</span>.</li>
     <li>The <b>Glyphs</b> tab lists every primitive and system function, with search.</li></ul>
     <h4>Images, animations and sound</h4>
     <p>Arrays that look like pictures are shown as images: a table of numbers between 0 and 1 (greyscale) or with a last axis of 3 or 4 (colour). A list of frames plays as an animated GIF, and a long list of numbers between -1 and 1 plays as audio at 44,100 samples a second. <code>&amp;ims</code>, <code>&amp;gifs</code> and <code>&amp;ap</code> show them in the middle of a program. Each one has a link to save it.</p>
@@ -545,6 +547,7 @@ addEventListener('keydown',e=>{
   let h=null;
   if(mod&&k==='enter')h=run;
   else if(alt&&e.code==='KeyF')h=formatNow;
+  else if(alt&&e.code==='KeyG')h=toggleGlyphs;
   else if(mod&&k==='s')h=download;
   else if(mod&&k==='b')h=()=>$('bSide').click();
   else if(mod&&k===',')h=()=>$('bSet').click();
@@ -635,6 +638,8 @@ async function formatNow(){
   else{snd.err();setStatus('Could not format: '+r.error.split('\n')[0])}
 }
 $('bFmt').onclick=formatNow;
+function toggleGlyphs(){S.gb=!S.gb;applySettings();S.gb?snd.on():snd.off();setStatus(S.gb?'Glyph bar shown':'Glyph bar hidden')}
+$('bGb').onclick=toggleGlyphs;
 
 /* ---------- Run / Stop ---------- */
 const log=$('log');let outLen=0;
@@ -725,7 +730,7 @@ function applySettings(){
   R.style.setProperty('--ln',S.ln?'block':'none');
   $('sThD').value=S.thD;$('sThL').value=S.thL;$('sCrt').checked=S.crt;$('sFont').value=S.font;
   $('sDark').checked=dk;$('sDark').disabled=S.sys;$('sSys').checked=S.sys;
-  $('sSnd').checked=S.snd;$('sVol').value=S.vol;$('sLn').checked=S.ln;$('sFs').value=S.fs;$('sClr').checked=S.clr;$('sGb').checked=S.gb;$('sFmt').checked=S.fmt;$('gb').classList.toggle('hide',!S.gb);
+  $('sSnd').checked=S.snd;$('sVol').value=S.vol;$('sLn').checked=S.ln;$('sFs').value=S.fs;$('sClr').checked=S.clr;$('sGb').checked=S.gb;$('sFmt').checked=S.fmt;$('gb').classList.toggle('hide',!S.gb);$('bGb').setAttribute('aria-pressed',S.gb);
   LS.set('ua.settings',S);
 }
 const bind=(id,k,fn)=>$(id).addEventListener('input',e=>{S[k]=fn(e.target);applySettings()});
@@ -743,7 +748,7 @@ $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('dlg').close()});
 
 /* ---------- Help ---------- */
 const SC=[
-['Anywhere',[['M+Enter','Run, or stop a running program'],['Esc','Stop a running program, or close a window'],['Alt+F','Format: turn names into glyphs'],['M+S','Save (downloads the current file)'],['Alt+N','New file'],['Alt+[|Alt+]','Previous / next file'],['M+B','Show or hide the sidebar'],['M+,','Open settings'],['Alt+C','Clear output'],['F1','Open this help']]],
+['Anywhere',[['M+Enter','Run, or stop a running program'],['Esc','Stop a running program, or close a window'],['Alt+F','Format: turn names into glyphs'],['Alt+G','Show or hide the glyph bar'],['M+S','Save (downloads the current file)'],['Alt+N','New file'],['Alt+[|Alt+]','Previous / next file'],['M+B','Show or hide the sidebar'],['M+,','Open settings'],['Alt+C','Clear output'],['F1','Open this help']]],
 ['In the editor',[['Tab|Shift+Tab','Indent / outdent (works on several selected lines)'],['M+/','Comment or uncomment lines'],['Alt+Up|Alt+Down','Move the line up / down'],['Alt+Shift+Down','Duplicate the line'],['Enter','New line with automatic indent'],['M+Z|M+Shift+Z','Undo / redo']]]];
 const KN={M:MAC?'⌘':'Ctrl',Alt:MAC?'⌥':'Alt',Up:'↑',Down:'↓'};
 const kbdHtml=c=>c.split('|').map(a=>a.split('+').map(x=>`<kbd>${KN[x]||x}</kbd>`).join('')).join(' / ');
