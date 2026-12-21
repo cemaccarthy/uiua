@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<link rel="apple-touch-icon" href="icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uiua Coder Pro</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="uiua.wasm" as="fetch" type="application/wasm" crossorigin>
+<style>
+:root{--bg:#fafaf9;--panel:#f2f2f0;--line:#e3e3df;--text:#1c1c1a;--mute:#74746e;--acc:#2f5fd0;--accfg:#fff;--hover:#e9e9e6;
+--kw:#a626a4;--str:#3a8a3a;--num:#b5651d;--cmt:#9a9a92;--fn:#2f5fd0;--bi:#0e7c86;--err:#c0392b}
+:root[data-theme=dark]{--bg:#141414;--panel:#1b1b1b;--line:#2a2a2a;--text:#e6e6e3;--mute:#8a8a84;--acc:#7da2ff;--accfg:#0e1420;--hover:#262626;
+--kw:#c792ea;--str:#8bc78b;--num:#e5a56a;--cmt:#62625c;--fn:#7da2ff;--bi:#5fc4cc;--err:#ef7a6c}
+
+:root{--mono:'JetBrains Mono',ui-monospace,monospace}
+select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px;max-width:160px;cursor:pointer}
+/* ---- Themes: the same set as mdnotes ---- */
+:root[data-th="midnight"]{--bg:#0b0e17;--panel:#0f131d;--raised:#151a26;--border:#242b3d;--text:#d7dce8;--muted:#7d87a3; --accent:#82aaff;--accent2:#c792ea;--on-accent:#0b0e17;--sel:rgba(130,170,255,.28);--code-bg:#1a2130; --green:#c3e88d;--yellow:#ffcb6b;--orange:#f78c6c;--red:#ff5370;--cyan:#89ddff;--blue:#82aaff;--purple:#c792ea; --glow1:rgba(130,170,255,.07);--glow2:rgba(199,146,234,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#82aaff;--syn-b:#f78c6c;--syn-i:#c792ea;--syn-code:#89ddff;--syn-link:#c3e88d;--syn-url:#7d87a3; --syn-q:#8fa3c8;--syn-li:#c792ea;--syn-punc:#5b6784;--syn-com:#5b6784;--syn-str:#c3e88d;--syn-kw:#c792ea; --syn-num:#f78c6c;--syn-fn:#82aaff;--syn-tag:#ff5370;--syn-key:#89ddff;--curline:rgba(130,170,255,.055);--gutter-fg:#3d4763;}
+:root[data-th="dracula"]{--bg:#282a36;--panel:#21222c;--raised:#2b2d3a;--border:#3d4059;--text:#f8f8f2;--muted:#8b96c9; --accent:#bd93f9;--accent2:#ff79c6;--on-accent:#1a1b23;--sel:rgba(189,147,249,.3);--code-bg:#1c1d26; --green:#50fa7b;--yellow:#f1fa8c;--orange:#ffb86c;--red:#ff5555;--cyan:#8be9fd;--blue:#8be9fd;--purple:#bd93f9; --glow1:rgba(189,147,249,.08);--glow2:rgba(255,121,198,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#ff79c6;--syn-b:#ffb86c;--syn-i:#f1fa8c;--syn-code:#50fa7b;--syn-link:#8be9fd;--syn-url:#8b96c9; --syn-q:#9eaee0;--syn-li:#bd93f9;--syn-punc:#6272a4;--syn-com:#6272a4;--syn-str:#f1fa8c;--syn-kw:#ff79c6; --syn-num:#bd93f9;--syn-fn:#50fa7b;--syn-tag:#ff79c6;--syn-key:#8be9fd;--curline:rgba(189,147,249,.06);--gutter-fg:#4c5580;}
+:root[data-th="monokai"]{--bg:#272822;--panel:#1e1f1a;--raised:#2c2d26;--border:#3e4034;--text:#f8f8f2;--muted:#a3a08a; --accent:#a6e22e;--accent2:#f92672;--on-accent:#1b1c16;--sel:rgba(166,226,46,.25);--code-bg:#191a15; --green:#a6e22e;--yellow:#e6db74;--orange:#fd971f;--red:#f92672;--cyan:#66d9ef;--blue:#66d9ef;--purple:#ae81ff; --glow1:rgba(166,226,46,.06);--glow2:rgba(249,38,114,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#66d9ef;--syn-b:#fd971f;--syn-i:#e6db74;--syn-code:#e6db74;--syn-link:#66d9ef;--syn-url:#a3a08a; --syn-q:#a59f85;--syn-li:#f92672;--syn-punc:#75715e;--syn-com:#75715e;--syn-str:#e6db74;--syn-kw:#f92672; --syn-num:#ae81ff;--syn-fn:#a6e22e;--syn-tag:#f92672;--syn-key:#66d9ef;--curline:rgba(166,226,46,.05);--gutter-fg:#5c5e50;}
+:root[data-th="nord"]{--bg:#242933;--panel:#2e3440;--raised:#3b4252;--border:#4c566a;--text:#eceff4;--muted:#93a1bc; --accent:#88c0d0;--accent2:#b48ead;--on-accent:#20242d;--sel:rgba(136,192,208,.3);--code-bg:#1f242e; --green:#a3be8c;--yellow:#ebcb8b;--orange:#d08770;--red:#bf616a;--cyan:#8fbcbb;--blue:#81a1c1;--purple:#b48ead; --glow1:rgba(136,192,208,.07);--glow2:rgba(180,142,173,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#88c0d0;--syn-b:#d08770;--syn-i:#b48ead;--syn-code:#8fbcbb;--syn-link:#a3be8c;--syn-url:#93a1bc; --syn-q:#9aa8c2;--syn-li:#b48ead;--syn-punc:#616e88;--syn-com:#616e88;--syn-str:#a3be8c;--syn-kw:#b48ead; --syn-num:#b48ead;--syn-fn:#88c0d0;--syn-tag:#bf616a;--syn-key:#8fbcbb;--curline:rgba(136,192,208,.06);--gutter-fg:#4c566a;}
+:root[data-th="solarized"]{--bg:#002b36;--panel:#073642;--raised:#0a4150;--border:#1d5b6b;--text:#93a1a1;--muted:#7f939b; --accent:#268bd2;--accent2:#6c71c4;--on-accent:#fdf6e3;--sel:rgba(38,139,210,.32);--code-bg:#00212b; --green:#859900;--yellow:#b58900;--orange:#cb4b16;--red:#dc322f;--cyan:#2aa198;--blue:#268bd2;--purple:#6c71c4; --glow1:rgba(38,139,210,.08);--glow2:rgba(42,161,152,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#268bd2;--syn-b:#cb4b16;--syn-i:#6c71c4;--syn-code:#2aa198;--syn-link:#2aa198;--syn-url:#7f939b; --syn-q:#7f939b;--syn-li:#b58900;--syn-punc:#586e75;--syn-com:#586e75;--syn-str:#2aa198;--syn-kw:#859900; --syn-num:#d33682;--syn-fn:#268bd2;--syn-tag:#268bd2;--syn-key:#2aa198;--curline:rgba(38,139,210,.07);--gutter-fg:#4d6a72;}
+:root[data-th="tokyonight"]{--bg:#1a1b26;--panel:#16161e;--raised:#202336;--border:#2f334d;--text:#c0caf5;--muted:#7982a9; --accent:#7aa2f7;--accent2:#bb9af7;--on-accent:#15161e;--sel:rgba(122,162,247,0.3);--code-bg:#16161e; --green:#9ece6a;--yellow:#e0af68;--orange:#ff9e64;--red:#f7768e;--cyan:#7dcfff;--blue:#7aa2f7;--purple:#bb9af7; --glow1:rgba(122,162,247,0.07);--glow2:rgba(187,154,247,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#7aa2f7;--syn-b:#ff9e64;--syn-i:#bb9af7;--syn-code:#7dcfff;--syn-link:#9ece6a;--syn-url:#7982a9; --syn-q:#7982a9;--syn-li:#bb9af7;--syn-punc:#565f89;--syn-com:#565f89;--syn-str:#9ece6a;--syn-kw:#bb9af7; --syn-num:#ff9e64;--syn-fn:#7aa2f7;--syn-tag:#f7768e;--syn-key:#7dcfff;--curline:rgba(122,162,247,0.06);--gutter-fg:#3b4261;}
+:root[data-th="catppuccin"]{--bg:#1e1e2e;--panel:#181825;--raised:#28283d;--border:#45475a;--text:#cdd6f4;--muted:#9399b2; --accent:#89b4fa;--accent2:#cba6f7;--on-accent:#181825;--sel:rgba(137,180,250,0.3);--code-bg:#181825; --green:#a6e3a1;--yellow:#f9e2af;--orange:#fab387;--red:#f38ba8;--cyan:#89dceb;--blue:#89b4fa;--purple:#cba6f7; --glow1:rgba(137,180,250,0.07);--glow2:rgba(203,166,247,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#89b4fa;--syn-b:#fab387;--syn-i:#cba6f7;--syn-code:#89dceb;--syn-link:#a6e3a1;--syn-url:#9399b2; --syn-q:#9399b2;--syn-li:#cba6f7;--syn-punc:#6c7086;--syn-com:#6c7086;--syn-str:#a6e3a1;--syn-kw:#cba6f7; --syn-num:#fab387;--syn-fn:#89b4fa;--syn-tag:#f38ba8;--syn-key:#89dceb;--curline:rgba(137,180,250,0.06);--gutter-fg:#45475a;}
+:root[data-th="gruvdark"]{--bg:#282828;--panel:#1d2021;--raised:#32302f;--border:#504945;--text:#ebdbb2;--muted:#a89984; --accent:#fabd2f;--accent2:#d3869b;--on-accent:#1d2021;--sel:rgba(250,189,47,0.3);--code-bg:#1d2021; --green:#b8bb26;--yellow:#fabd2f;--orange:#fe8019;--red:#fb4934;--cyan:#8ec07c;--blue:#83a598;--purple:#d3869b; --glow1:rgba(250,189,47,0.07);--glow2:rgba(211,134,155,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#fabd2f;--syn-b:#fe8019;--syn-i:#d3869b;--syn-code:#8ec07c;--syn-link:#b8bb26;--syn-url:#a89984; --syn-q:#a89984;--syn-li:#d3869b;--syn-punc:#7c6f64;--syn-com:#7c6f64;--syn-str:#b8bb26;--syn-kw:#d3869b; --syn-num:#fe8019;--syn-fn:#fabd2f;--syn-tag:#fb4934;--syn-key:#8ec07c;--curline:rgba(250,189,47,0.06);--gutter-fg:#504945;}
+:root[data-th="onedark"]{--bg:#282c34;--panel:#21252b;--raised:#2c313a;--border:#3e4451;--text:#abb2bf;--muted:#828997; --accent:#61afef;--accent2:#c678dd;--on-accent:#1b1f27;--sel:rgba(97,175,239,0.3);--code-bg:#21252b; --green:#98c379;--yellow:#e5c07b;--orange:#d19a66;--red:#e06c75;--cyan:#56b6c2;--blue:#61afef;--purple:#c678dd; --glow1:rgba(97,175,239,0.07);--glow2:rgba(198,120,221,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#61afef;--syn-b:#d19a66;--syn-i:#c678dd;--syn-code:#56b6c2;--syn-link:#98c379;--syn-url:#828997; --syn-q:#828997;--syn-li:#c678dd;--syn-punc:#5c6370;--syn-com:#5c6370;--syn-str:#98c379;--syn-kw:#c678dd; --syn-num:#d19a66;--syn-fn:#61afef;--syn-tag:#e06c75;--syn-key:#56b6c2;--curline:rgba(97,175,239,0.06);--gutter-fg:#4b5263;}
+:root[data-th="githubdark"]{--bg:#0d1117;--panel:#010409;--raised:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e; --accent:#58a6ff;--accent2:#bc8cff;--on-accent:#0d1117;--sel:rgba(88,166,255,0.3);--code-bg:#010409; --green:#7ee787;--yellow:#e3b341;--orange:#ffa657;--red:#ff7b72;--cyan:#79c0ff;--blue:#58a6ff;--purple:#bc8cff; --glow1:rgba(88,166,255,0.07);--glow2:rgba(188,140,255,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#58a6ff;--syn-b:#ffa657;--syn-i:#bc8cff;--syn-code:#79c0ff;--syn-link:#7ee787;--syn-url:#8b949e; --syn-q:#8b949e;--syn-li:#bc8cff;--syn-punc:#6e7681;--syn-com:#6e7681;--syn-str:#7ee787;--syn-kw:#bc8cff; --syn-num:#ffa657;--syn-fn:#58a6ff;--syn-tag:#ff7b72;--syn-key:#79c0ff;--curline:rgba(88,166,255,0.06);--gutter-fg:#3d444d;}
+:root[data-th="rosepine"]{--bg:#191724;--panel:#1f1d2e;--raised:#26233a;--border:#403d52;--text:#e0def4;--muted:#908caa; --accent:#c4a7e7;--accent2:#ebbcba;--on-accent:#191724;--sel:rgba(196,167,231,0.3);--code-bg:#1f1d2e; --green:#7fc8a9;--yellow:#f6c177;--orange:#ebbcba;--red:#eb6f92;--cyan:#9ccfd8;--blue:#9ccfd8;--purple:#c4a7e7; --glow1:rgba(196,167,231,0.07);--glow2:rgba(235,188,186,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#c4a7e7;--syn-b:#ebbcba;--syn-i:#ebbcba;--syn-code:#9ccfd8;--syn-link:#7fc8a9;--syn-url:#908caa; --syn-q:#908caa;--syn-li:#ebbcba;--syn-punc:#6e6a86;--syn-com:#6e6a86;--syn-str:#7fc8a9;--syn-kw:#ebbcba; --syn-num:#ebbcba;--syn-fn:#c4a7e7;--syn-tag:#eb6f92;--syn-key:#9ccfd8;--curline:rgba(196,167,231,0.06);--gutter-fg:#524f67;}
+:root[data-th="everforest"]{--bg:#2d353b;--panel:#272e33;--raised:#343f44;--border:#475258;--text:#d3c6aa;--muted:#859289; --accent:#a7c080;--accent2:#d699b6;--on-accent:#2d353b;--sel:rgba(167,192,128,0.3);--code-bg:#272e33; --green:#a7c080;--yellow:#dbbc7f;--orange:#e69875;--red:#e67e80;--cyan:#83c092;--blue:#7fbbb3;--purple:#d699b6; --glow1:rgba(167,192,128,0.07);--glow2:rgba(214,153,182,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#a7c080;--syn-b:#e69875;--syn-i:#d699b6;--syn-code:#83c092;--syn-link:#a7c080;--syn-url:#859289; --syn-q:#859289;--syn-li:#d699b6;--syn-punc:#7a8478;--syn-com:#7a8478;--syn-str:#a7c080;--syn-kw:#d699b6; --syn-num:#e69875;--syn-fn:#a7c080;--syn-tag:#e67e80;--syn-key:#83c092;--curline:rgba(167,192,128,0.06);--gutter-fg:#56635f;}
+:root[data-th="nightowl"]{--bg:#011627;--panel:#010e1a;--raised:#0b2942;--border:#1d3b53;--text:#d6deeb;--muted:#7a93ad; --accent:#82aaff;--accent2:#c792ea;--on-accent:#011627;--sel:rgba(130,170,255,0.3);--code-bg:#010e1a; --green:#addb67;--yellow:#ecc48d;--orange:#f78c6c;--red:#ef5350;--cyan:#7fdbca;--blue:#82aaff;--purple:#c792ea; --glow1:rgba(130,170,255,0.07);--glow2:rgba(199,146,234,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#82aaff;--syn-b:#f78c6c;--syn-i:#c792ea;--syn-code:#7fdbca;--syn-link:#addb67;--syn-url:#7a93ad; --syn-q:#7a93ad;--syn-li:#c792ea;--syn-punc:#5f7e97;--syn-com:#5f7e97;--syn-str:#addb67;--syn-kw:#c792ea; --syn-num:#f78c6c;--syn-fn:#82aaff;--syn-tag:#ef5350;--syn-key:#7fdbca;--curline:rgba(130,170,255,0.06);--gutter-fg:#2c4a63;}
+:root[data-th="kanagawa"]{--bg:#1f1f28;--panel:#16161d;--raised:#2a2a37;--border:#363646;--text:#dcd7ba;--muted:#9a9a8c; --accent:#7e9cd8;--accent2:#957fb8;--on-accent:#16161d;--sel:rgba(126,156,216,0.3);--code-bg:#16161d; --green:#98bb6c;--yellow:#e6c384;--orange:#ffa066;--red:#e46876;--cyan:#7fb4ca;--blue:#7e9cd8;--purple:#957fb8; --glow1:rgba(126,156,216,0.07);--glow2:rgba(149,127,184,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#7e9cd8;--syn-b:#ffa066;--syn-i:#957fb8;--syn-code:#7fb4ca;--syn-link:#98bb6c;--syn-url:#9a9a8c; --syn-q:#9a9a8c;--syn-li:#957fb8;--syn-punc:#727169;--syn-com:#727169;--syn-str:#98bb6c;--syn-kw:#957fb8; --syn-num:#ffa066;--syn-fn:#7e9cd8;--syn-tag:#e46876;--syn-key:#7fb4ca;--curline:rgba(126,156,216,0.06);--gutter-fg:#54546d;}
+:root[data-th="ayumirage"]{--bg:#1f2430;--panel:#1a1f29;--raised:#272d3b;--border:#343b4d;--text:#cccac2;--muted:#8b93a5; --accent:#ffcc66;--accent2:#dfbfff;--on-accent:#1f2430;--sel:rgba(255,204,102,0.3);--code-bg:#1a1f29; --green:#d5ff80;--yellow:#ffd173;--orange:#ffad66;--red:#f28779;--cyan:#5ccfe6;--blue:#73d0ff;--purple:#dfbfff; --glow1:rgba(255,204,102,0.07);--glow2:rgba(223,191,255,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#ffcc66;--syn-b:#ffad66;--syn-i:#dfbfff;--syn-code:#5ccfe6;--syn-link:#d5ff80;--syn-url:#8b93a5; --syn-q:#8b93a5;--syn-li:#dfbfff;--syn-punc:#5c6773;--syn-com:#5c6773;--syn-str:#d5ff80;--syn-kw:#dfbfff; --syn-num:#ffad66;--syn-fn:#ffcc66;--syn-tag:#f28779;--syn-key:#5ccfe6;--curline:rgba(255,204,102,0.06);--gutter-fg:#3d4659;}
+:root[data-th="synthwave"]{--bg:#262335;--panel:#1e1b2c;--raised:#2f2b44;--border:#4b4468;--text:#eae6ff;--muted:#9d92c9; --accent:#ff7edb;--accent2:#36f9f6;--on-accent:#1e1b2c;--sel:rgba(255,126,219,0.3);--code-bg:#1e1b2c; --green:#72f1b8;--yellow:#fede5d;--orange:#ff8b39;--red:#fe4450;--cyan:#36f9f6;--blue:#36f9f6;--purple:#b893ce; --glow1:rgba(255,126,219,0.07);--glow2:rgba(54,249,246,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#ff7edb;--syn-b:#ff8b39;--syn-i:#36f9f6;--syn-code:#36f9f6;--syn-link:#72f1b8;--syn-url:#9d92c9; --syn-q:#9d92c9;--syn-li:#36f9f6;--syn-punc:#6f679a;--syn-com:#6f679a;--syn-str:#72f1b8;--syn-kw:#36f9f6; --syn-num:#ff8b39;--syn-fn:#ff7edb;--syn-tag:#fe4450;--syn-key:#36f9f6;--curline:rgba(255,126,219,0.06);--gutter-fg:#4b4468;}
+:root[data-th="deepsea"]{--bg:#0d1b24;--panel:#0a161e;--raised:#13252f;--border:#21394a;--text:#d3e4ec;--muted:#82a0b1;--accent:#3ec7c2; --accent2:#6fa8ff;--on-accent:#062024;--sel:rgba(62,199,194,0.3);--code-bg:#0a161e;--green:#6fd39b;--yellow:#e8c770; --orange:#f0996a;--red:#f07a7f;--cyan:#3ec7c2;--blue:#6fa8ff;--purple:#b39cf0;--glow1:rgba(62,199,194,0.07); --glow2:rgba(111,168,255,0.05);--glow:0 0 0 transparent;--scan:0;--syn-h:#3ec7c2;--syn-b:#f0996a;--syn-i:#b39cf0; --syn-code:#3ec7c2;--syn-link:#6fa8ff;--syn-url:#82a0b1;--syn-q:#82a0b1;--syn-li:#6fa8ff;--syn-punc:#597180; --syn-com:#6b8595;--syn-str:#6fd39b;--syn-kw:#b39cf0;--syn-num:#f0996a;--syn-fn:#6fa8ff;--syn-tag:#f07a7f; --syn-key:#3ec7c2;--curline:rgba(62,199,194,0.06);--gutter-fg:#435d6e;}
+:root[data-th="ember"]{--bg:#1b1512;--panel:#15100d;--raised:#251d18;--border:#3a2d25;--text:#eadccf;--muted:#ab9482;--accent:#ff8a4c; --accent2:#f4c069;--on-accent:#1b1512;--sel:rgba(255,138,76,0.3);--code-bg:#15100d;--green:#a9c46c;--yellow:#f4c069; --orange:#ff8a4c;--red:#ef6b5b;--cyan:#7fc4b8;--blue:#8fb3d9;--purple:#d39ac2;--glow1:rgba(255,138,76,0.07); --glow2:rgba(244,192,105,0.05);--glow:0 0 0 transparent;--scan:0;--syn-h:#ff8a4c;--syn-b:#ff8a4c;--syn-i:#d39ac2; --syn-code:#7fc4b8;--syn-link:#8fb3d9;--syn-url:#ab9482;--syn-q:#ab9482;--syn-li:#f4c069;--syn-punc:#79685b; --syn-com:#8e7b6c;--syn-str:#a9c46c;--syn-kw:#d39ac2;--syn-num:#ff8a4c;--syn-fn:#8fb3d9;--syn-tag:#ef6b5b; --syn-key:#7fc4b8;--curline:rgba(255,138,76,0.06);--gutter-fg:#625146;}
+:root[data-th="pine"]{--bg:#121b17;--panel:#0e1612;--raised:#19251f;--border:#2a3b32;--text:#d8e6dc;--muted:#8ca696;--accent:#7fcf8f; --accent2:#e0b86a;--on-accent:#0e1612;--sel:rgba(127,207,143,0.3);--code-bg:#0e1612;--green:#7fcf8f;--yellow:#e0c46a; --orange:#e8a06a;--red:#e8786f;--cyan:#6cc4bd;--blue:#7fb0d8;--purple:#c19ad8;--glow1:rgba(127,207,143,0.07); --glow2:rgba(224,184,106,0.05);--glow:0 0 0 transparent;--scan:0;--syn-h:#7fcf8f;--syn-b:#e8a06a;--syn-i:#c19ad8; --syn-code:#6cc4bd;--syn-link:#7fb0d8;--syn-url:#8ca696;--syn-q:#8ca696;--syn-li:#e0b86a;--syn-punc:#61756a; --syn-com:#748a7d;--syn-str:#7fcf8f;--syn-kw:#c19ad8;--syn-num:#e8a06a;--syn-fn:#7fb0d8;--syn-tag:#e8786f; --syn-key:#6cc4bd;--curline:rgba(127,207,143,0.06);--gutter-fg:#4c6055;}
+:root[data-th="plum"]{--bg:#1e1520;--panel:#18101a;--raised:#281c2b;--border:#3f2d43;--text:#eadff0;--muted:#ac95b2;--accent:#e37bd0; --accent2:#f2a35e;--on-accent:#18101a;--sel:rgba(227,123,208,0.3);--code-bg:#18101a;--green:#9fd49a;--yellow:#f0cf7a; --orange:#f2a35e;--red:#f27a8a;--cyan:#7fd0d6;--blue:#93a8f2;--purple:#c79af2;--glow1:rgba(227,123,208,0.07); --glow2:rgba(242,163,94,0.05);--glow:0 0 0 transparent;--scan:0;--syn-h:#e37bd0;--syn-b:#f2a35e;--syn-i:#c79af2; --syn-code:#7fd0d6;--syn-link:#93a8f2;--syn-url:#ac95b2;--syn-q:#ac95b2;--syn-li:#f2a35e;--syn-punc:#7a687f; --syn-com:#907b95;--syn-str:#9fd49a;--syn-kw:#c79af2;--syn-num:#f2a35e;--syn-fn:#93a8f2;--syn-tag:#f27a8a; --syn-key:#7fd0d6;--curline:rgba(227,123,208,0.06);--gutter-fg:#65516a;}
+:root[data-th="slate"]{--bg:#1c2128;--panel:#171b21;--raised:#242a33;--border:#353d49;--text:#dde3ea;--muted:#909bab;--accent:#ff8370; --accent2:#79b8ff;--on-accent:#171b21;--sel:rgba(255,131,112,0.3);--code-bg:#171b21;--green:#8bd49c;--yellow:#f1d27d; --orange:#ffa970;--red:#ff6f6f;--cyan:#6fd1d8;--blue:#79b8ff;--purple:#c3a6ff;--glow1:rgba(255,131,112,0.07); --glow2:rgba(121,184,255,0.05);--glow:0 0 0 transparent;--scan:0;--syn-h:#ff8370;--syn-b:#ffa970;--syn-i:#c3a6ff; --syn-code:#6fd1d8;--syn-link:#79b8ff;--syn-url:#909bab;--syn-q:#909bab;--syn-li:#79b8ff;--syn-punc:#67707d; --syn-com:#798391;--syn-str:#8bd49c;--syn-kw:#c3a6ff;--syn-num:#ffa970;--syn-fn:#79b8ff;--syn-tag:#ff6f6f; --syn-key:#6fd1d8;--curline:rgba(255,131,112,0.06);--gutter-fg:#555e6b;}
+:root[data-th="oled"]{--bg:#000000;--panel:#050505;--raised:#111111;--border:#262626;--text:#e8e8e8;--muted:#8a8a8a; --accent:#4fc3f7;--accent2:#ba68c8;--on-accent:#000000;--sel:rgba(79,195,247,0.3);--code-bg:#050505; --green:#81c784;--yellow:#ffd54f;--orange:#ffb74d;--red:#ef5350;--cyan:#4dd0e1;--blue:#4fc3f7;--purple:#ba68c8; --glow1:rgba(79,195,247,0.07);--glow2:rgba(186,104,200,0.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#4fc3f7;--syn-b:#ffb74d;--syn-i:#ba68c8;--syn-code:#4dd0e1;--syn-link:#81c784;--syn-url:#8a8a8a; --syn-q:#8a8a8a;--syn-li:#ba68c8;--syn-punc:#5a5a5a;--syn-com:#5a5a5a;--syn-str:#81c784;--syn-kw:#ba68c8; --syn-num:#ffb74d;--syn-fn:#4fc3f7;--syn-tag:#ef5350;--syn-key:#4dd0e1;--curline:rgba(79,195,247,0.06);--gutter-fg:#333333;}
+:root[data-th="terminal"]{--bg:#030b06;--panel:#06130a;--raised:#0a1c10;--border:#12351f;--text:#b8ffc9;--muted:#5da878; --accent:#33ff77;--accent2:#7dffb0;--on-accent:#02120a;--sel:rgba(51,255,119,.24);--code-bg:#08170d; --green:#33ff77;--yellow:#ffd24a;--orange:#ffb454;--red:#ff6b5e;--cyan:#57ffc9;--blue:#57ffc9;--purple:#7dffb0; --glow1:rgba(51,255,119,.06);--glow2:rgba(51,255,119,.03);--glow:0 0 10px rgba(51,255,119,.4);--scan:.13; --syn-h:#7dffb0;--syn-b:#eafff0;--syn-i:#8fe6a8;--syn-code:#c8ff64;--syn-link:#57ffc9;--syn-url:#5da878; --syn-q:#6fbf85;--syn-li:#33ff77;--syn-punc:#2e6b44;--syn-com:#3f7a52;--syn-str:#c8ff64;--syn-kw:#33ff77; --syn-num:#ffd24a;--syn-fn:#eafff0;--syn-tag:#57ffc9;--syn-key:#c8ff64;--curline:rgba(51,255,119,.05);--gutter-fg:#2e6b44;}
+:root[data-th="amber"]{--bg:#0d0700;--panel:#150d02;--raised:#1d1305;--border:#3a2a0d;--text:#ffc46b;--muted:#a8813f; --accent:#ffb000;--accent2:#ffd24a;--on-accent:#1a1000;--sel:rgba(255,176,0,.26);--code-bg:#1a1004; --green:#ffd24a;--yellow:#ffe08a;--orange:#ff9d2e;--red:#ff5c49;--cyan:#ffd24a;--blue:#ffd24a;--purple:#ff9d2e; --glow1:rgba(255,176,0,.06);--glow2:rgba(255,157,46,.04);--glow:0 0 10px rgba(255,176,0,.38);--scan:.13; --syn-h:#ffd24a;--syn-b:#ffe9b0;--syn-i:#ffcf87;--syn-code:#ffe08a;--syn-link:#ffb000;--syn-url:#a8813f; --syn-q:#c79a55;--syn-li:#ffb000;--syn-punc:#6b4d1a;--syn-com:#8a6a2f;--syn-str:#ffe08a;--syn-kw:#ff9d2e; --syn-num:#fff3c4;--syn-fn:#ffd24a;--syn-tag:#ffb000;--syn-key:#ffe08a;--curline:rgba(255,176,0,.05);--gutter-fg:#6b4d1a;}
+:root[data-th="daylight"]{--bg:#f2f3f5;--panel:#fafbfc;--raised:#ffffff;--border:#d8dce2;--text:#24292f;--muted:#57606a; --accent:#0969da;--accent2:#8250df;--on-accent:#ffffff;--sel:rgba(9,105,218,.2);--code-bg:#eceef1; --green:#1a7f37;--yellow:#9a6700;--orange:#bc4c00;--red:#cf222e;--cyan:#0598bc;--blue:#0969da;--purple:#8250df; --glow1:rgba(9,105,218,.05);--glow2:rgba(130,80,223,.04);--glow:0 0 0 transparent;--scan:0; --syn-h:#0969da;--syn-b:#bc4c00;--syn-i:#8250df;--syn-code:#0550ae;--syn-link:#0969da;--syn-url:#57606a; --syn-q:#57606a;--syn-li:#8250df;--syn-punc:#8c959f;--syn-com:#6e7781;--syn-str:#0a3069;--syn-kw:#cf222e; --syn-num:#0550ae;--syn-fn:#8250df;--syn-tag:#116329;--syn-key:#0550ae;--curline:rgba(9,105,218,.05);--gutter-fg:#afb8c1;}
+:root[data-th="paper"]{--bg:#f6f1e7;--panel:#efe8da;--raised:#fbf7ef;--border:#d9cfba;--text:#2c2620;--muted:#6d6355; --accent:#bf3b1f;--accent2:#2f6f5e;--on-accent:#fff6ec;--sel:rgba(191,59,31,.16);--code-bg:#eae2d0; --green:#2f7d3a;--yellow:#9a6a00;--orange:#b45309;--red:#b3261e;--cyan:#1f6f8b;--blue:#1f6f8b;--purple:#7a4a8c; --glow1:rgba(191,59,31,.05);--glow2:rgba(47,111,94,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#bf3b1f;--syn-b:#b45309;--syn-i:#2f6f5e;--syn-code:#1f6f8b;--syn-link:#2f6f5e;--syn-url:#6d6355; --syn-q:#6d6355;--syn-li:#bf3b1f;--syn-punc:#a2957d;--syn-com:#8a7d67;--syn-str:#2f7d3a;--syn-kw:#bf3b1f; --syn-num:#9a6a00;--syn-fn:#1f6f8b;--syn-tag:#b3261e;--syn-key:#1f6f8b;--curline:rgba(191,59,31,.05);--gutter-fg:#b3a68b;}
+:root[data-th="solarlight"]{--bg:#fdf6e3;--panel:#eee8d5;--raised:#f7f0dd;--border:#d6cfb8;--text:#37474d;--muted:#566b73; --accent:#268bd2;--accent2:#6c71c4;--on-accent:#fdf6e3;--sel:rgba(38,139,210,.18);--code-bg:#eee8d5; --green:#859900;--yellow:#b58900;--orange:#cb4b16;--red:#dc322f;--cyan:#2aa198;--blue:#268bd2;--purple:#6c71c4; --glow1:rgba(38,139,210,.06);--glow2:rgba(42,161,152,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#268bd2;--syn-b:#cb4b16;--syn-i:#6c71c4;--syn-code:#2aa198;--syn-link:#2aa198;--syn-url:#566b73; --syn-q:#566b73;--syn-li:#b58900;--syn-punc:#93a1a1;--syn-com:#93a1a1;--syn-str:#2aa198;--syn-kw:#859900; --syn-num:#d33682;--syn-fn:#268bd2;--syn-tag:#268bd2;--syn-key:#2aa198;--curline:rgba(38,139,210,.06);--gutter-fg:#9aa8a8;}
+:root[data-th="onelight"]{--bg:#fafafa;--panel:#f0f0f1;--raised:#ffffff;--border:#dcdfe4;--text:#383a42;--muted:#6f7480; --accent:#4078f2;--accent2:#a626a4;--on-accent:#ffffff;--sel:rgba(64,120,242,.15);--code-bg:#f0f1f3; --green:#50a14f;--yellow:#c18401;--orange:#b76b01;--red:#e45649;--cyan:#0184bc;--blue:#4078f2;--purple:#a626a4; --glow1:rgba(64,120,242,.05);--glow2:rgba(166,38,164,.04);--glow:0 0 0 transparent;--scan:0; --syn-h:#4078f2;--syn-b:#b76b01;--syn-i:#a626a4;--syn-code:#0184bc;--syn-link:#0184bc;--syn-url:#6f7480; --syn-q:#6f7480;--syn-li:#a626a4;--syn-punc:#a0a1a7;--syn-com:#8b8e96;--syn-str:#50a14f;--syn-kw:#a626a4; --syn-num:#986801;--syn-fn:#4078f2;--syn-tag:#e45649;--syn-key:#0184bc;--curline:rgba(64,120,242,.05);--gutter-fg:#b6bac2;}
+:root[data-th="latte"]{--bg:#eff1f5;--panel:#e6e9ef;--raised:#ffffff;--border:#ccd0da;--text:#4c4f69;--muted:#6c6f85; --accent:#1e66f5;--accent2:#8839ef;--on-accent:#eff1f5;--sel:rgba(30,102,245,.15);--code-bg:#e6e9ef; --green:#40a02b;--yellow:#df8e1d;--orange:#fe640b;--red:#d20f39;--cyan:#179299;--blue:#1e66f5;--purple:#8839ef; --glow1:rgba(30,102,245,.05);--glow2:rgba(136,57,239,.04);--glow:0 0 0 transparent;--scan:0; --syn-h:#1e66f5;--syn-b:#fe640b;--syn-i:#8839ef;--syn-code:#179299;--syn-link:#179299;--syn-url:#6c6f85; --syn-q:#6c6f85;--syn-li:#8839ef;--syn-punc:#9ca0b0;--syn-com:#7c7f93;--syn-str:#40a02b;--syn-kw:#8839ef; --syn-num:#fe640b;--syn-fn:#1e66f5;--syn-tag:#d20f39;--syn-key:#179299;--curline:rgba(30,102,245,.05);--gutter-fg:#acb0be;}
+:root[data-th="gruvlight"]{--bg:#fbf1c7;--panel:#f2e5bc;--raised:#f9f5d7;--border:#d5c4a1;--text:#3c3836;--muted:#665c54; --accent:#af3a03;--accent2:#8f3f71;--on-accent:#fbf1c7;--sel:rgba(175,58,3,.15);--code-bg:#f2e5bc; --green:#79740e;--yellow:#b57614;--orange:#af3a03;--red:#9d0006;--cyan:#427b58;--blue:#076678;--purple:#8f3f71; --glow1:rgba(175,58,3,.05);--glow2:rgba(143,63,113,.04);--glow:0 0 0 transparent;--scan:0; --syn-h:#076678;--syn-b:#af3a03;--syn-i:#8f3f71;--syn-code:#427b58;--syn-link:#076678;--syn-url:#665c54; --syn-q:#665c54;--syn-li:#af3a03;--syn-punc:#a89984;--syn-com:#928374;--syn-str:#79740e;--syn-kw:#9d0006; --syn-num:#8f3f71;--syn-fn:#b57614;--syn-tag:#9d0006;--syn-key:#427b58;--curline:rgba(175,58,3,.05);--gutter-fg:#bdae93;}
+:root[data-th="dawn"]{--bg:#faf4ed;--panel:#f2e9e1;--raised:#fffaf3;--border:#dfdad9;--text:#575279;--muted:#797593; --accent:#286983;--accent2:#907aa9;--on-accent:#faf4ed;--sel:rgba(40,105,131,.15);--code-bg:#f2e9e1; --green:#56949f;--yellow:#ea9d34;--orange:#d7827e;--red:#b4637a;--cyan:#56949f;--blue:#286983;--purple:#907aa9; --glow1:rgba(40,105,131,.05);--glow2:rgba(144,122,169,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#286983;--syn-b:#b4637a;--syn-i:#907aa9;--syn-code:#56949f;--syn-link:#286983;--syn-url:#797593; --syn-q:#797593;--syn-li:#907aa9;--syn-punc:#9893a5;--syn-com:#9893a5;--syn-str:#56949f;--syn-kw:#907aa9; --syn-num:#b4637a;--syn-fn:#286983;--syn-tag:#b4637a;--syn-key:#56949f;--curline:rgba(40,105,131,.05);--gutter-fg:#a9a4bd;}
+:root[data-th="snow"]{--bg:#ffffff;--panel:#f6f7f9;--raised:#ffffff;--border:#e1e4e8;--text:#1f2328;--muted:#656d76; --accent:#0f766e;--accent2:#7c3aed;--on-accent:#ffffff;--sel:rgba(15,118,110,.16);--code-bg:#f3f4f6; --green:#1a7f37;--yellow:#9a6700;--orange:#c2410c;--red:#cf222e;--cyan:#0e7490;--blue:#0e7490;--purple:#7c3aed; --glow1:rgba(15,118,110,.05);--glow2:rgba(124,58,237,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#0f766e;--syn-b:#c2410c;--syn-i:#7c3aed;--syn-code:#0e7490;--syn-link:#0f766e;--syn-url:#656d76; --syn-q:#656d76;--syn-li:#7c3aed;--syn-punc:#9ca3af;--syn-com:#8b949e;--syn-str:#1a7f37;--syn-kw:#cf222e; --syn-num:#0e7490;--syn-fn:#7c3aed;--syn-tag:#116329;--syn-key:#0e7490;--curline:rgba(15,118,110,.05);--gutter-fg:#c4c9d0;}
+:root[data-th="sepia"]{--bg:#f4ecd8;--panel:#ebe1c8;--raised:#f9f3e3;--border:#d8cba8;--text:#433422;--muted:#7a6a50; --accent:#a0522d;--accent2:#6b5b95;--on-accent:#fbf5e6;--sel:rgba(160,82,45,.16);--code-bg:#e9dfc4; --green:#5c7a29;--yellow:#a47c12;--orange:#b5651d;--red:#a8321f;--cyan:#3b7a7a;--blue:#3e6e8e;--purple:#6b5b95; --glow1:rgba(160,82,45,.05);--glow2:rgba(107,91,149,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#a0522d;--syn-b:#b5651d;--syn-i:#6b5b95;--syn-code:#3b7a7a;--syn-link:#3b7a7a;--syn-url:#7a6a50; --syn-q:#7a6a50;--syn-li:#a0522d;--syn-punc:#b0a07a;--syn-com:#9a8a6a;--syn-str:#5c7a29;--syn-kw:#a8321f; --syn-num:#a47c12;--syn-fn:#3b7a7a;--syn-tag:#a8321f;--syn-key:#3b7a7a;--curline:rgba(160,82,45,.05);--gutter-fg:#bfae88;}
+:root[data-th="mint"]{--bg:#f0f8f4;--panel:#e3f1ea;--raised:#fafffc;--border:#c9e0d3;--text:#1e3a2f;--muted:#55715f; --accent:#1b8a5a;--accent2:#2b7a9b;--on-accent:#ffffff;--sel:rgba(27,138,90,.16);--code-bg:#e1efe7; --green:#1b7f3b;--yellow:#8a6d00;--orange:#b5530f;--red:#c0392b;--cyan:#1a7f8e;--blue:#2b7a9b;--purple:#6a4fb0; --glow1:rgba(27,138,90,.05);--glow2:rgba(43,122,155,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#1b8a5a;--syn-b:#b5530f;--syn-i:#2b7a9b;--syn-code:#1a7f8e;--syn-link:#1a7f8e;--syn-url:#55715f; --syn-q:#55715f;--syn-li:#1b8a5a;--syn-punc:#8fb09e;--syn-com:#7b9a89;--syn-str:#1b7f3b;--syn-kw:#c0392b; --syn-num:#8a6d00;--syn-fn:#2b7a9b;--syn-tag:#c0392b;--syn-key:#1a7f8e;--curline:rgba(27,138,90,.05);--gutter-fg:#a9c6b6;}
+:root[data-th="lavender"]{--bg:#f5f2fb;--panel:#ebe6f6;--raised:#fcfbff;--border:#d9d1ee;--text:#2f2a45;--muted:#6b6488; --accent:#6d4ad8;--accent2:#c2417b;--on-accent:#ffffff;--sel:rgba(109,74,216,.16);--code-bg:#ece7f7; --green:#2f7d4f;--yellow:#92650b;--orange:#c25a1a;--red:#c0314f;--cyan:#2478a8;--blue:#2478a8;--purple:#6d4ad8; --glow1:rgba(109,74,216,.05);--glow2:rgba(194,65,123,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#6d4ad8;--syn-b:#c25a1a;--syn-i:#c2417b;--syn-code:#2478a8;--syn-link:#2478a8;--syn-url:#6b6488; --syn-q:#6b6488;--syn-li:#6d4ad8;--syn-punc:#a79fc4;--syn-com:#8d86aa;--syn-str:#2f7d4f;--syn-kw:#c0314f; --syn-num:#92650b;--syn-fn:#6d4ad8;--syn-tag:#c0314f;--syn-key:#2478a8;--curline:rgba(109,74,216,.05);--gutter-fg:#bcb4d6;}
+:root[data-th="sky"]{--bg:#eef5fb;--panel:#e1edf7;--raised:#fafdff;--border:#c8dcec;--text:#1c2f42;--muted:#50697f; --accent:#1c6fd1;--accent2:#0b7f7f;--on-accent:#ffffff;--sel:rgba(28,111,209,.16);--code-bg:#e0ecf6; --green:#1e7f45;--yellow:#8f6a00;--orange:#bf5a12;--red:#c4372d;--cyan:#0e7f9f;--blue:#1c6fd1;--purple:#7a4fd0; --glow1:rgba(28,111,209,.05);--glow2:rgba(11,127,127,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#1c6fd1;--syn-b:#bf5a12;--syn-i:#0b7f7f;--syn-code:#0e7f9f;--syn-link:#1c6fd1;--syn-url:#50697f; --syn-q:#50697f;--syn-li:#1c6fd1;--syn-punc:#93adc4;--syn-com:#7d97ad;--syn-str:#1e7f45;--syn-kw:#c4372d; --syn-num:#8f6a00;--syn-fn:#7a4fd0;--syn-tag:#c4372d;--syn-key:#0e7f9f;--curline:rgba(28,111,209,.05);--gutter-fg:#a8c0d4;}
+:root[data-th="ayulight"]{--bg:#fafafa;--panel:#f0f0f0;--raised:#ffffff;--border:#e0e0e0;--text:#4c5258;--muted:#787b80; --accent:#c75b00;--accent2:#2d7fc0;--on-accent:#ffffff;--sel:rgba(199,91,0,.16);--code-bg:#f0f0f0; --green:#5a8500;--yellow:#a67300;--orange:#c75b00;--red:#d1423f;--cyan:#2a8f8a;--blue:#2d7fc0;--purple:#7a5ccc; --glow1:rgba(199,91,0,.05);--glow2:rgba(45,127,192,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#c75b00;--syn-b:#a67300;--syn-i:#2d7fc0;--syn-code:#2a8f8a;--syn-link:#2d7fc0;--syn-url:#787b80; --syn-q:#787b80;--syn-li:#c75b00;--syn-punc:#a0a4a8;--syn-com:#8a9199;--syn-str:#5a8500;--syn-kw:#c75b00; --syn-num:#7a5ccc;--syn-fn:#a67300;--syn-tag:#2d7fc0;--syn-key:#2a8f8a;--curline:rgba(199,91,0,.05);--gutter-fg:#bcc0c4;}
+:root[data-th="tomorrow"]{--bg:#ffffff;--panel:#f5f5f5;--raised:#ffffff;--border:#dcdcdc;--text:#4d4d4c;--muted:#6e6e6d; --accent:#4271ae;--accent2:#8959a8;--on-accent:#ffffff;--sel:rgba(66,113,174,.16);--code-bg:#efefef; --green:#5f7600;--yellow:#9a7b00;--orange:#c96a10;--red:#c82829;--cyan:#2e7d83;--blue:#4271ae;--purple:#8959a8; --glow1:rgba(66,113,174,.05);--glow2:rgba(137,89,168,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#4271ae;--syn-b:#c96a10;--syn-i:#8959a8;--syn-code:#2e7d83;--syn-link:#4271ae;--syn-url:#6e6e6d; --syn-q:#6e6e6d;--syn-li:#8959a8;--syn-punc:#a0a0a0;--syn-com:#8e908c;--syn-str:#5f7600;--syn-kw:#8959a8; --syn-num:#c96a10;--syn-fn:#4271ae;--syn-tag:#c82829;--syn-key:#2e7d83;--curline:rgba(66,113,174,.05);--gutter-fg:#c0c0c0;}
+:root[data-th="blush"]{--bg:#fdf3f2;--panel:#f8e6e4;--raised:#fffafa;--border:#efd0cd;--text:#3d2a2c;--muted:#7d5f62; --accent:#c2415a;--accent2:#8a4fc0;--on-accent:#ffffff;--sel:rgba(194,65,90,.16);--code-bg:#f6e4e2; --green:#3f7f4a;--yellow:#96680a;--orange:#c25a1a;--red:#b8283a;--cyan:#2a7d86;--blue:#2a7d86;--purple:#8a4fc0; --glow1:rgba(194,65,90,.05);--glow2:rgba(138,79,192,.05);--glow:0 0 0 transparent;--scan:0; --syn-h:#c2415a;--syn-b:#c25a1a;--syn-i:#8a4fc0;--syn-code:#2a7d86;--syn-link:#2a7d86;--syn-url:#7d5f62; --syn-q:#7d5f62;--syn-li:#c2415a;--syn-punc:#c9a5a6;--syn-com:#a98a8c;--syn-str:#3f7f4a;--syn-kw:#b8283a; --syn-num:#96680a;--syn-fn:#8a4fc0;--syn-tag:#b8283a;--syn-key:#2a7d86;--curline:rgba(194,65,90,.05);--gutter-fg:#d6b8b8;}
+:root[data-th="peach"]{--bg:#fff5ee;--panel:#fbe9dd;--raised:#fffbf8;--border:#f0d6c4;--text:#3a2a22;--muted:#775d50;--accent:#b94818; --accent2:#137070;--on-accent:#ffffff;--sel:rgba(185,72,24,0.16);--code-bg:#fbe9dd;--green:#3b7a3a;--yellow:#86630a; --orange:#b94818;--red:#b0263a;--cyan:#137070;--blue:#2f60ad;--purple:#8443a6;--glow1:rgba(185,72,24,0.05); --glow2:rgba(19,112,112,0.05);--glow:0 0 0 transparent;--scan:0;--syn-h:#b94818;--syn-b:#b94818;--syn-i:#8443a6; --syn-code:#137070;--syn-link:#2f60ad;--syn-url:#775d50;--syn-q:#775d50;--syn-li:#137070;--syn-punc:#a79287; --syn-com:#8b7468;--syn-str:#3b7a3a;--syn-kw:#8443a6;--syn-num:#b94818;--syn-fn:#2f60ad;--syn-tag:#b0263a; --syn-key:#137070;--curline:rgba(185,72,24,0.05);--gutter-fg:#ccb2a1;}
+:root[data-th="sage"]{--bg:#f1f4ee;--panel:#e5eade;--raised:#fafcf8;--border:#cfd8c6;--text:#263027;--muted:#5a6759;--accent:#3a7346; --accent2:#874878;--on-accent:#ffffff;--sel:rgba(58,115,70,0.16);--code-bg:#e5eade;--green:#3a7346;--yellow:#7c620f; --orange:#a8551d;--red:#a23030;--cyan:#216c74;--blue:#305e93;--purple:#874878;--glow1:rgba(58,115,70,0.05); --glow2:rgba(135,72,120,0.05);--glow:0 0 0 transparent;--scan:0;--syn-h:#3a7346;--syn-b:#a8551d;--syn-i:#874878; --syn-code:#216c74;--syn-link:#305e93;--syn-url:#5a6759;--syn-q:#5a6759;--syn-li:#874878;--syn-punc:#8f988d; --syn-com:#717c6f;--syn-str:#3a7346;--syn-kw:#874878;--syn-num:#a8551d;--syn-fn:#305e93;--syn-tag:#a23030; --syn-key:#216c74;--curline:rgba(58,115,70,0.05);--gutter-fg:#acb6a5;}
+:root[data-th="glacier"]{--bg:#f2f7fa;--panel:#e3edf3;--raised:#fbfdfe;--border:#c9dae5;--text:#1d2b36;--muted:#536676;--accent:#0a6992; --accent2:#5847bd;--on-accent:#ffffff;--sel:rgba(10,105,146,0.16);--code-bg:#e3edf3;--green:#28744e;--yellow:#806300; --orange:#a95411;--red:#ac243c;--cyan:#0a717b;--blue:#0a6992;--purple:#5847bd;--glow1:rgba(10,105,146,0.05); --glow2:rgba(88,71,189,0.05);--glow:0 0 0 transparent;--scan:0;--syn-h:#0a6992;--syn-b:#a95411;--syn-i:#5847bd; --syn-code:#0a717b;--syn-link:#0a6992;--syn-url:#536676;--syn-q:#536676;--syn-li:#5847bd;--syn-punc:#8b99a4; --syn-com:#6b7c8a;--syn-str:#28744e;--syn-kw:#5847bd;--syn-num:#a95411;--syn-fn:#0a6992;--syn-tag:#ac243c; --syn-key:#0a717b;--curline:rgba(10,105,146,0.05);--gutter-fg:#a6b7c4;}
+:root[data-th="citrus"]{--bg:#fdfbea;--panel:#f6f1d3;--raised:#fffef6;--border:#e6ddb0;--text:#2f2c1a;--muted:#666040;--accent:#a35800; --accent2:#2766a6;--on-accent:#ffffff;--sel:rgba(163,88,0,0.16);--code-bg:#f6f1d3;--green:#4a7319;--yellow:#7f6500; --orange:#a35800;--red:#ab2e28;--cyan:#1c716f;--blue:#2766a6;--purple:#8443a1;--glow1:rgba(163,88,0,0.05); --glow2:rgba(39,102,166,0.05);--glow:0 0 0 transparent;--scan:0;--syn-h:#a35800;--syn-b:#a35800;--syn-i:#8443a1; --syn-code:#1c716f;--syn-link:#2766a6;--syn-url:#666040;--syn-q:#666040;--syn-li:#2766a6;--syn-punc:#9b967c; --syn-com:#7d775a;--syn-str:#4a7319;--syn-kw:#8443a1;--syn-num:#a35800;--syn-fn:#2766a6;--syn-tag:#ab2e28; --syn-key:#1c716f;--curline:rgba(163,88,0,0.05);--gutter-fg:#c0b88e;}
+:root[data-th="stone"]{--bg:#eeedea;--panel:#e3e1dc;--raised:#f8f7f5;--border:#cfccc5;--text:#2a2927;--muted:#615e58;--accent:#3553cc; --accent2:#a3452b;--on-accent:#ffffff;--sel:rgba(53,83,204,0.16);--code-bg:#e3e1dc;--green:#39713f;--yellow:#7c600a; --orange:#a3452b;--red:#a62835;--cyan:#1c6b76;--blue:#3553cc;--purple:#7546ad;--glow1:rgba(53,83,204,0.05); --glow2:rgba(163,69,43,0.05);--glow:0 0 0 transparent;--scan:0;--syn-h:#3553cc;--syn-b:#a3452b;--syn-i:#7546ad; --syn-code:#1c6b76;--syn-link:#3553cc;--syn-url:#615e58;--syn-q:#615e58;--syn-li:#a3452b;--syn-punc:#92908b; --syn-com:#76736e;--syn-str:#39713f;--syn-kw:#7546ad;--syn-num:#a3452b;--syn-fn:#3553cc;--syn-tag:#a62835; --syn-key:#1c6b76;--curline:rgba(53,83,204,0.05);--gutter-fg:#aeaba4;}
+:root[data-th]{--line:var(--border);--mute:var(--muted);--acc:var(--accent);--accfg:var(--on-accent);--hover:color-mix(in srgb,var(--text) 8%,var(--raised));
+--kw:var(--syn-kw);--str:var(--syn-str);--num:var(--syn-num);--cmt:var(--syn-com);--fn:var(--syn-fn);--bi:var(--syn-key);--err:var(--red)}
+:root.no-crt{--scan:0!important;--glow:0 0 0 transparent!important}
+#fxVig,#fxScan{position:fixed;inset:0;pointer-events:none}
+#fxVig{z-index:96;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.5));opacity:calc(var(--scan,0) * 2.6)}
+#fxScan{z-index:97;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);opacity:var(--scan,0);animation:flick 7s infinite}
+@keyframes flick{0%,100%{opacity:var(--scan,0)}92%{opacity:calc(var(--scan,0) * .8)}94%{opacity:var(--scan,0)}96%{opacity:calc(var(--scan,0) * .75)}}
+@media(prefers-reduced-motion:reduce){#fxScan{animation:none}}
+*{box-sizing:border-box}
+#hlp{width:min(660px,94vw)}.tabs{display:flex;gap:4px;padding:8px 14px 0;border-bottom:1px solid var(--line)}
+.tabs button{border-radius:8px 8px 0 0;border-bottom:2px solid transparent;color:var(--mute)}.tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+.hb{max-height:62vh;overflow:auto;padding:6px 20px 18px}.hb[hidden]{display:none}
+.hb h4{margin:16px 0 4px;font-size:13px}.hb p,.hb li{margin:3px 0;color:var(--text)}.hb ul{margin:4px 0;padding-left:18px}
+.hb code{font:12.5px var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+kbd{font:12px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--panel);margin-right:2px}
+.hb table{width:100%;border-collapse:collapse}.hb td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}.hb td:first-child{white-space:nowrap;padding-right:16px}
+.hb td.api{font:12.5px var(--mono)}
+#sv .row{display:block}
+
+html,body{height:100%;margin:0}
+body{background:radial-gradient(900px 500px at 12% -8%,var(--glow1,transparent),transparent 60%),radial-gradient(800px 600px at 108% 112%,var(--glow2,transparent),transparent 60%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column;transition:background .2s,color .2s}
+button{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:8px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s}
+button:hover{background:var(--hover)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.primary{background:var(--acc);color:var(--accfg);font-weight:500}.primary:hover{background:var(--acc);filter:brightness(1.08)}
+svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);padding-top:max(8px,env(safe-area-inset-top))}
+.brand{font-weight:600;letter-spacing:-.01em;margin-right:6px}
+#dlg{max-height:90vh}#dlg select{max-width:170px}
+#fname{background:none;border:0;color:var(--mute);font:13px var(--mono);width:160px;padding:4px 6px;border-radius:6px}
+#fname:hover,#fname:focus{background:var(--hover);color:var(--text)}
+#status{color:var(--mute);font-size:12px;margin-left:auto;margin-right:6px}
+main{flex:1;display:flex;min-height:0}
+aside{width:220px;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;padding:10px;gap:6px;overflow:auto}
+aside.hide{display:none}
+aside h3{margin:8px 6px 2px;font-size:12px;font-weight:500;color:var(--mute)}
+#files button{width:100%;justify-content:flex-start;font:13px var(--mono);border-radius:6px;padding:5px 8px}
+#files button.on{background:var(--hover);color:var(--acc)}
+.empty{color:var(--mute);font-size:12.5px;padding:4px 6px}
+.work{flex:1;display:flex;flex-direction:column;min-width:0}
+.ed{flex:1;position:relative;min-height:0;display:flex}
+#gutter,#hl,#code{font:var(--fs,14px)/1.65 var(--mono);font-variant-ligatures:none;tab-size:2;padding:14px 0}
+#gutter{width:44px;text-align:right;color:var(--gutter-fg,var(--cmt));padding-right:10px;overflow:hidden;white-space:pre;user-select:none;flex:none;display:var(--ln,block)}
+.box{position:relative;flex:1;min-width:0}
+#hl,#code{position:absolute;inset:0;margin:0;padding:14px 16px;border:0;white-space:pre;overflow:auto;word-wrap:normal}
+#hl{pointer-events:none;color:var(--text);text-shadow:var(--glow,none)}
+#code{background:transparent;color:transparent;caret-color:var(--text);resize:none;outline:none;-webkit-text-fill-color:transparent}
+#code::selection{background:var(--sel,color-mix(in srgb,var(--acc) 30%,transparent));-webkit-text-fill-color:transparent}
+.k{color:var(--kw)}.s{color:var(--str)}.n{color:var(--num)}.c{color:var(--cmt);font-style:italic}.f{color:var(--fn)}.b{color:var(--bi)}
+#out{height:32%;min-height:90px;border-top:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+#out .bar{display:flex;align-items:center;padding:4px 8px 4px 16px;color:var(--mute);font-size:12px}
+#out .bar button{margin-left:auto;padding:3px 8px;font-size:12px}
+#log{margin:0;padding:4px 16px 12px;overflow:auto;flex:1;font:13px/1.55 var(--mono);white-space:pre-wrap}
+.err{color:var(--err)}.mut{color:var(--mute)}
+#files .frow{display:flex;align-items:center}#files .frow button{width:auto}
+#files .frow button:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#files .fx{padding:2px 7px;opacity:0;color:var(--mute);font-family:inherit}#files .frow:hover .fx,#files .fx:focus-visible{opacity:1}
+aside select{width:100%;max-width:none}aside code{font:12px var(--mono)}
+#stage{width:46%;min-width:280px;border-left:1px solid var(--line);display:flex;flex-direction:column;background:var(--panel)}
+#stage[hidden]{display:none}
+.sh{display:flex;align-items:center;padding:4px 8px 4px 16px;color:var(--mute);font-size:12px}.sh button{margin-left:auto;padding:3px 8px;font-size:12px}
+.sc{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;min-height:0;overflow:auto}
+#cv{max-width:100%;max-height:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;touch-action:none;outline:none}
+#stdin{border:0;border-top:1px solid var(--line);background:transparent;color:var(--text);font:13px var(--mono);padding:6px 16px;resize:vertical;height:34px;min-height:34px;max-height:140px;outline:none}
+dialog{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:14px;padding:0;width:min(380px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+.dh{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:600}
+.dh button{margin-left:auto}
+.row{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:12px}
+.row small{display:block;color:var(--mute);font-size:12px}
+.sw{appearance:none;width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(16px)}
+input[type=range]{accent-color:var(--acc);width:120px}
+@media(max-width:700px){aside{position:absolute;z-index:5;top:49px;bottom:0;box-shadow:4px 0 20px rgba(0,0,0,.2)}#fname{width:100px}.brand{display:none}}
+@media(max-width:700px){main{flex-direction:column}#stage{width:auto;min-width:0;height:48%;border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@font-face{font-family:'Uiua386';src:url('Uiua386.ttf') format('truetype');font-display:swap}
+/* Uiua syntax colours: by primitive kind, from each theme's palette */
+.p0{color:var(--red,#e06c75)}.p1{color:var(--green,#98c379)}.p2{color:var(--blue,#61afef)}
+.m1{color:var(--yellow,#e5c07b)}.m2{color:var(--purple,#c678dd)}
+.pn{color:var(--syn-punc,var(--mute))}.ar{color:var(--acc)}.sb{color:var(--orange,var(--num));opacity:.85}
+#gb{display:flex;flex-wrap:wrap;gap:1px;padding:4px 8px;border-bottom:1px solid var(--line);background:var(--panel);max-height:112px;overflow:auto;flex:none}
+#gb.hide{display:none}
+#gb button{font:21px/1 Uiua386,var(--mono);padding:3px 0;width:31px;height:34px;justify-content:center;border-radius:6px;text-shadow:var(--glow,none)}
+#gb .gsep{width:1px;background:var(--line);margin:3px 4px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;max-width:320px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#tip b{font:600 13px var(--mono)}#tip .g{font:18px var(--mono);margin-right:6px}#tip small{display:block;color:var(--mute);margin-top:2px}
+#tip[hidden]{display:none}
+#log .media{display:block;margin:6px 0 8px}
+#log .media img{display:block;max-width:100%;max-height:min(260px,34vh);cursor:zoom-in;border-radius:6px;border:1px solid var(--line);image-rendering:pixelated;background:repeating-conic-gradient(#8882 0 25%,transparent 0 50%) 0 0/16px 16px}
+#log .media img.big{max-height:none;cursor:zoom-out}
+#log .media audio{display:block;width:min(360px,100%)}
+#log .media figcaption{font-size:11.5px;color:var(--mute);margin-top:3px}
+#log .media a{font-size:11.5px;color:var(--mute);margin-left:8px}
+.warn{color:var(--yellow,var(--num))}
+#prims td:first-child{font:20px var(--mono);width:34px;text-align:center;padding-right:10px}
+#prims td.nm{font:12.5px var(--mono);white-space:nowrap;padding-right:12px}
+#pq{width:100%;margin:8px 0 4px;font:13px Inter,system-ui,sans-serif;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+#loading{color:var(--mute)}
+@media(max-width:700px){#bFmt,#bDl{font-size:0;gap:0;padding:6px 8px}header{gap:4px;padding-left:8px;padding-right:8px}#fname{min-width:0;flex:1 1 60px}#status{display:none}#gb button{width:29px}}
+</style>
+</head>
+<body>
+<div id="fxVig"></div><div id="fxScan"></div>
+<header>
+  <button id="bSide" title="Toggle files"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+  <span class="brand">Uiua Coder Pro</span>
+  <input id="fname" value="main.ua" spellcheck="false" aria-label="File name">
+  <span id="status"><span id="loading">Loading Uiua…</span></span>
+  <button id="bFmt" title="Format: turn names into glyphs (Alt+F)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg>Format</button>
+  <button id="bDl" title="Save to your device (Ctrl+S)"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Save</button>
+  <button id="bRun" data-q="1" class="primary" title="Run (Ctrl+Enter)"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>Run</button>
+  <button id="bHelp" title="Help (F1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></button>
+  <button id="bSet" title="Settings (Ctrl+,)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+<main>
+  <aside id="side">
+    <button id="bNew" class="primary" style="justify-content:center">New file</button>
+    <button id="bImp" style="justify-content:center;border-color:var(--line)">Import files</button>
+    <input type="file" id="fin" multiple accept=".ua,.txt,.csv,.json,text/plain" hidden>
+    <select id="ex" aria-label="Examples"><option value="">Examples…</option><option>Hello Uiua</option><option>Arrays and tables</option><option>Functions</option><option>FizzBuzz</option><option>Primes and Fibonacci</option><option>Text and input</option><option>Mandelbrot image</option><option>Colour image</option><option>Game of Life animation</option><option>Sound</option><option>Modules</option><option>Files</option></select>
+    <h3>Files</h3>
+    <div id="files"></div>
+    <div class="empty" style="margin-top:auto">Files are saved in this browser. Use <code>~ "name.ua"</code> to import one from another, and <code>&amp;fras "name"</code> to read one as text.</div>
+  </aside>
+  <div class="work">
+    <div id="gb" role="toolbar" aria-label="Glyphs"></div>
+    <div class="ed">
+      <div id="gutter">1</div>
+      <div class="box"><pre id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Uiua code"></textarea></div>
+    </div>
+    <div id="out"><div class="bar">Output<button id="bClr">Clear</button></div><pre id="log"></pre><textarea id="stdin" spellcheck="false" placeholder="Input for &amp;sc, one line each time it is called"></textarea></div>
+  </div>
+</main>
+<div id="tip" hidden></div>
+
+<dialog id="dlg">
+  <div class="dh">Settings<button id="bX" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="row"><div>Match device theme<small>Follow your system light or dark setting</small></div><input type="checkbox" class="sw" id="sSys"></div>
+  <div class="row"><div>Dark mode</div><input type="checkbox" class="sw" id="sDark"></div>
+  <div class="row"><div>UI sounds</div><input type="checkbox" class="sw" id="sSnd"></div>
+  <div class="row"><div>Volume</div><input type="range" id="sVol" min="0" max="1" step=".05"></div>
+  <div class="row"><div>Dark theme<small>Used in dark mode</small></div><select id="sThD"></select></div>
+  <div class="row"><div>Light theme<small>Used in light mode</small></div><select id="sThL"></select></div>
+  <div class="row"><div>CRT effects<small>Scanlines and glow on the Terminal and Amber themes</small></div><input type="checkbox" class="sw" id="sCrt"></div>
+  <div class="row"><div>Font<small>Uiua386 has every glyph; other fonts borrow missing ones from it</small></div><select id="sFont"></select></div>
+  <div class="row"><div>Line numbers</div><input type="checkbox" class="sw" id="sLn"></div>
+  <div class="row"><div>Font size</div><input type="range" id="sFs" min="11" max="24" step="1"></div>
+  <div class="row"><div>Glyph bar<small>Buttons above the editor for every glyph</small></div><input type="checkbox" class="sw" id="sGb"></div>
+  <div class="row"><div>Format on run<small>Turn names like <code>range</code> into glyphs like ⇡ when you run</small></div><input type="checkbox" class="sw" id="sFmt"></div>
+  <div class="row"><div>Clear output on run</div><input type="checkbox" class="sw" id="sClr"></div>
+</dialog>
+
+<dialog id="sv">
+  <div class="dh">Save changes?</div>
+  <div class="row"><b id="svName"></b> has edits you haven't saved to your device.<small>Files are always kept in this browser. Saving downloads a copy.</small></div>
+  <div class="row" style="display:flex;justify-content:flex-end;gap:8px"><button id="svCancel">Cancel</button><button id="svNo">Don't save</button><button id="svSave" class="primary" autofocus>Save</button></div>
+</dialog>
+
+<dialog id="hlp">
+  <div class="dh">Help<button id="bHX" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="tabs"><button class="on" data-p="hp1">Guide</button><button data-p="hp2">Glyphs</button><button data-p="hp3">Shortcuts</button></div>
+  <div class="hb" id="hp1">
+    <h4>Running code</h4>
+    <p>Press <b>Run</b> (or <kbd class="k">M+Enter</kbd>). It becomes <b>Stop</b> while a program runs. Whatever is left on the stack is shown below the editor, top of the stack last. The box under the output supplies text for <code>&amp;sc</code>, one line each time it is called.</p>
+    <h4>Typing glyphs</h4>
+    <ul><li>Type a primitive's name, such as <code>range</code>, <code>reverse</code> or <code>rows</code>, and it turns into its glyph (⇡ ⇌ ≡) when you run or press <b>Format</b> (<kbd class="k">Alt+F</kbd>). The first few letters are enough when they are unambiguous.</li>
+    <li>Or click a glyph in the glyph bar above the editor. Hover over one to see its name and what it does. Colours show the kind: <span class="p1">monadic</span>, <span class="p2">dyadic</span>, <span class="m1">modifiers</span>, <span class="m2">two-function modifiers</span> and <span class="p0">constants</span>.</li>
+    <li>The <b>Glyphs</b> tab lists every primitive and system function, with search.</li></ul>
+    <h4>Images, animations and sound</h4>
+    <p>Arrays that look like pictures are shown as images: a table of numbers between 0 and 1 (greyscale) or with a last axis of 3 or 4 (colour). A list of frames plays as an animated GIF, and a long list of numbers between -1 and 1 plays as audio at 44,100 samples a second. <code>&amp;ims</code>, <code>&amp;gifs</code> and <code>&amp;ap</code> show them in the middle of a program. Each one has a link to save it.</p>
+    <h4>Files</h4>
+    <ul><li>The sidebar has <b>New file</b>, <b>Import files</b> and <b>Examples</b>. Click a file to open it, use × to delete it, and rename it in the top bar.</li>
+    <li>Everything is saved automatically in this browser, so your code is still here when you come back.</li>
+    <li><code>~ "name.ua"</code> imports another file, and <code>&amp;fras</code> / <code>&amp;fwa</code> read and write files in the sidebar. Files a program writes appear there too.</li>
+    <li><b>Save</b> downloads the current file to your device. <b>New file</b> asks whether to save first if you have unsaved edits.</li></ul>
+    <h4>Settings</h4>
+    <p>Match device theme, dark mode, a dark theme and a light theme (44 themes, the same set as mdnotes and Lua Coder Pro, including the retro CRT Terminal and Amber), CRT effects, font (the Uiua386 font plus 32 monospace fonts), font size, line numbers, glyph bar, format on run, UI sounds, volume, and clear output on run.</p>
+    <h4>Limits</h4>
+    <p>This is the real Uiua interpreter (version <span id="uver">0.19</span>) compiled to WebAssembly, so it runs in your browser with no server. There is no network, no shell commands and no threads, and <code>&amp;sl</code> sleeps by waiting. Output is capped at about 400,000 characters. Learn the language at uiua.org.</p>
+  </div>
+  <div class="hb" id="hp2" hidden><input id="pq" type="search" placeholder="Search by glyph, name or description"><table id="prims"></table></div>
+  <div class="hb" id="hp3" hidden><div id="scList"></div></div>
+</dialog>
+<script src="uiua.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const DEF="# Welcome to Uiua Coder Pro. Press Ctrl+Enter to run.\n# Uiua runs right to left. Type a name like \"range\" and it becomes ⇡ when you run.\n⇡10\n/+ ⇡10\n\"Hello, Uiua!\"\n";
+const mq=matchMedia('(prefers-color-scheme: dark)');
+let S=Object.assign({dark:true,sys:true,snd:true,vol:.5,ln:true,fs:14,thD:'midnight',thL:'daylight',crt:true,font:'uiua386',clr:true,gb:true,fmt:true},LS.get('ua.settings',{}));
+/* ---------- Themes & fonts (the same set as mdnotes) ---------- */
+const THEMES=[
+  {id:"midnight", name:"Midnight", group:"dark", dots:["#0b0e17","#82aaff","#c792ea"]},
+  {id:"dracula",  name:"Dracula",  group:"dark", dots:["#282a36","#bd93f9","#ff79c6"]},
+  {id:"monokai",  name:"Monokai",  group:"dark", dots:["#272822","#a6e22e","#f92672"]},
+  {id:"nord",     name:"Nord",     group:"dark", dots:["#2e3440","#88c0d0","#b48ead"]},
+  {id:"solarized",name:"Solarized",group:"dark", dots:["#002b36","#268bd2","#2aa198"]},
+  {id:"tokyonight", name:"Tokyo Night", group:"dark", dots:["#1a1b26","#7aa2f7","#bb9af7"]},
+  {id:"catppuccin", name:"Catppuccin", group:"dark", dots:["#1e1e2e","#89b4fa","#cba6f7"]},
+  {id:"gruvdark", name:"Gruv Dark", group:"dark", dots:["#282828","#fabd2f","#d3869b"]},
+  {id:"onedark", name:"One Dark", group:"dark", dots:["#282c34","#61afef","#c678dd"]},
+  {id:"githubdark", name:"GitHub Dark", group:"dark", dots:["#0d1117","#58a6ff","#bc8cff"]},
+  {id:"rosepine", name:"Rosé Pine", group:"dark", dots:["#191724","#c4a7e7","#ebbcba"]},
+  {id:"everforest", name:"Everforest", group:"dark", dots:["#2d353b","#a7c080","#d699b6"]},
+  {id:"nightowl", name:"Night Owl", group:"dark", dots:["#011627","#82aaff","#c792ea"]},
+  {id:"kanagawa", name:"Kanagawa", group:"dark", dots:["#1f1f28","#7e9cd8","#957fb8"]},
+  {id:"ayumirage", name:"Ayu Mirage", group:"dark", dots:["#1f2430","#ffcc66","#dfbfff"]},
+  {id:"synthwave", name:"Synthwave", group:"dark", dots:["#262335","#ff7edb","#36f9f6"]},
+  {id:"deepsea", name:"Deep Sea", group:"dark", dots:["#0d1b24","#3ec7c2","#6fa8ff"]},
+  {id:"ember", name:"Ember", group:"dark", dots:["#1b1512","#ff8a4c","#f4c069"]},
+  {id:"pine", name:"Pine", group:"dark", dots:["#121b17","#7fcf8f","#e0b86a"]},
+  {id:"plum", name:"Plum", group:"dark", dots:["#1e1520","#e37bd0","#f2a35e"]},
+  {id:"slate", name:"Slate", group:"dark", dots:["#1c2128","#ff8370","#79b8ff"]},
+  {id:"oled", name:"OLED Black", group:"dark", dots:["#000000","#4fc3f7","#ba68c8"]},
+  {id:"terminal", name:"Terminal", group:"crt",  dots:["#030b06","#33ff77","#7dffb0"]},
+  {id:"amber",    name:"Amber",    group:"crt",  dots:["#0d0700","#ffb000","#ffd24a"]},
+  {id:"daylight", name:"Daylight", group:"light",dots:["#f2f3f5","#0969da","#8250df"]},
+  {id:"paper",    name:"Paper",    group:"light",dots:["#f6f1e7","#bf3b1f","#2f6f5e"]},
+  {id:"solarlight",name:"Solar Light",group:"light",dots:["#fdf6e3","#268bd2","#b58900"]},
+  {id:"onelight", name:"One Light",group:"light",dots:["#fafafa","#4078f2","#a626a4"]},
+  {id:"latte",    name:"Latte",    group:"light",dots:["#eff1f5","#1e66f5","#8839ef"]},
+  {id:"gruvlight",name:"Gruv Light",group:"light",dots:["#fbf1c7","#af3a03","#076678"]},
+  {id:"dawn",     name:"Dawn",     group:"light",dots:["#faf4ed","#286983","#907aa9"]},
+  {id:"snow", name:"Snow", group:"light",dots:["#ffffff","#0f766e","#7c3aed"]},
+  {id:"sepia", name:"Sepia", group:"light",dots:["#f4ecd8","#a0522d","#6b5b95"]},
+  {id:"mint", name:"Mint", group:"light",dots:["#f0f8f4","#1b8a5a","#2b7a9b"]},
+  {id:"lavender", name:"Lavender", group:"light",dots:["#f5f2fb","#6d4ad8","#c2417b"]},
+  {id:"sky", name:"Sky", group:"light",dots:["#eef5fb","#1c6fd1","#0b7f7f"]},
+  {id:"ayulight", name:"Ayu Light", group:"light",dots:["#fafafa","#c75b00","#2d7fc0"]},
+  {id:"tomorrow", name:"Tomorrow", group:"light",dots:["#ffffff","#4271ae","#8959a8"]},
+  {id:"blush", name:"Blush", group:"light",dots:["#fdf3f2","#c2415a","#8a4fc0"]},
+  {id:"peach", name:"Peach", group:"light", dots:["#fff5ee","#b94818","#137070"]},
+  {id:"sage", name:"Sage", group:"light", dots:["#f1f4ee","#3a7346","#874878"]},
+  {id:"glacier", name:"Glacier", group:"light", dots:["#f2f7fa","#0a6992","#5847bd"]},
+  {id:"citrus", name:"Citrus", group:"light", dots:["#fdfbea","#a35800","#2766a6"]},
+  {id:"stone", name:"Stone", group:"light", dots:["#eeedea","#3553cc","#a3452b"]}
+];
+const FONTS=[
+  {id:"uiua386",name:"Uiua386",stack:'Uiua386,ui-monospace,monospace'},
+  {id:"sf",     name:"SF Mono",     stack:'ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace'},
+  {id:"menlo",  name:"Menlo",       stack:'Menlo,Monaco,"Andale Mono",monospace'},
+  {id:"courier",name:"Courier New", stack:'"Courier New",Courier,"Nimbus Mono PS",monospace'},
+  {id:"system", name:"System Mono", stack:'monospace'},
+  {id:"monaco",  name:"Monaco",      stack:'Monaco,Menlo,"Lucida Console",monospace'},
+  {id:"consolas",name:"Consolas",    stack:'Consolas,"Lucida Console","Liberation Mono",monospace'},
+  {id:"lucida", name:"Lucida Console",stack:'"Lucida Console","Lucida Sans Typewriter",Monaco,monospace'},
+  {id:"jetbrains",name:"JetBrains Mono",web:true,gf:"JetBrains+Mono",w:"400;700",stack:'"JetBrains Mono",ui-monospace,Menlo,monospace'},
+  {id:"fira",   name:"Fira Code",   web:true,gf:"Fira+Code",w:"400;700",stack:'"Fira Code",ui-monospace,Menlo,monospace'},
+  {id:"plex",   name:"IBM Plex Mono",web:true,gf:"IBM+Plex+Mono",w:"400;700",stack:'"IBM Plex Mono",ui-monospace,Menlo,monospace'},
+  {id:"source", name:"Source Code Pro",web:true,gf:"Source+Code+Pro",w:"400;700",stack:'"Source Code Pro",ui-monospace,Menlo,monospace'},
+  {id:"space",  name:"Space Mono",  web:true,gf:"Space+Mono",w:"400;700",stack:'"Space Mono",ui-monospace,Menlo,monospace'},
+  {id:"inconsolata",name:"Inconsolata",web:true,gf:"Inconsolata",w:"400;700",stack:'"Inconsolata",ui-monospace,Menlo,monospace'},
+  {id:"roboto", name:"Roboto Mono", web:true,gf:"Roboto+Mono",w:"400;700",stack:'"Roboto Mono",ui-monospace,Menlo,monospace'},
+  {id:"ubuntu", name:"Ubuntu Mono", web:true,gf:"Ubuntu+Mono",w:"400;700",stack:'"Ubuntu Mono",ui-monospace,Menlo,monospace'},
+  {id:"pt",     name:"PT Mono",     web:true,gf:"PT+Mono",stack:'"PT Mono",ui-monospace,Menlo,monospace'},
+  {id:"cutive", name:"Cutive Mono", web:true,gf:"Cutive+Mono",stack:'"Cutive Mono","Courier New",monospace'},
+  {id:"share",  name:"Share Tech Mono",web:true,gf:"Share+Tech+Mono",stack:'"Share Tech Mono",ui-monospace,Menlo,monospace'},
+  {id:"vt323",  name:"VT323",       web:true,gf:"VT323",stack:'"VT323","Courier New",monospace'},
+  {id:"geist",   name:"Geist Mono",web:true,gf:"Geist+Mono",w:"400;700",stack:'"Geist Mono",ui-monospace,Menlo,monospace'},
+  {id:"dm",      name:"DM Mono",web:true,gf:"DM+Mono",stack:'"DM Mono",ui-monospace,Menlo,monospace'},
+  {id:"redhat",  name:"Red Hat Mono",web:true,gf:"Red+Hat+Mono",w:"400;700",stack:'"Red Hat Mono",ui-monospace,Menlo,monospace'},
+  {id:"overpass",name:"Overpass Mono",web:true,gf:"Overpass+Mono",w:"400;700",stack:'"Overpass Mono",ui-monospace,Menlo,monospace'},
+  {id:"noto",    name:"Noto Sans Mono",web:true,gf:"Noto+Sans+Mono",w:"400;700",stack:'"Noto Sans Mono",ui-monospace,Menlo,monospace'},
+  {id:"courprime",name:"Courier Prime",web:true,gf:"Courier+Prime",w:"400;700",stack:'"Courier Prime",ui-monospace,Menlo,monospace'},
+  {id:"anon",    name:"Anonymous Pro",web:true,gf:"Anonymous+Pro",w:"400;700",stack:'"Anonymous Pro",ui-monospace,Menlo,monospace'},
+  {id:"spline",  name:"Spline Sans Mono",web:true,gf:"Spline+Sans+Mono",w:"400;700",stack:'"Spline Sans Mono",ui-monospace,Menlo,monospace'},
+  {id:"martian", name:"Martian Mono",web:true,gf:"Martian+Mono",w:"400;700",stack:'"Martian Mono",ui-monospace,Menlo,monospace'},
+  {id:"fragment",name:"Fragment Mono",web:true,gf:"Fragment+Mono",stack:'"Fragment Mono",ui-monospace,Menlo,monospace'},
+  {id:"victor",  name:"Victor Mono",web:true,gf:"Victor+Mono",w:"400;700",stack:'"Victor Mono",ui-monospace,Menlo,monospace'},
+  {id:"azeret",  name:"Azeret Mono",web:true,gf:"Azeret+Mono",w:"400;700",stack:'"Azeret Mono",ui-monospace,Menlo,monospace'},
+  {id:"chivo",   name:"Chivo Mono",web:true,gf:"Chivo+Mono",w:"400;700",stack:'"Chivo Mono",ui-monospace,Menlo,monospace'}
+];
+{
+  if(!THEMES.some(t=>t.id===S.thD&&t.group!=='light'))S.thD='midnight';
+  if(!THEMES.some(t=>t.id===S.thL&&t.group==='light'))S.thL='daylight';
+  if(!FONTS.some(f=>f.id===S.font))S.font='uiua386';
+}
+const fontLinks={};
+function loadFont(f){
+  if(!f.web||fontLinks[f.id])return;
+  const l=document.createElement('link');l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family='+f.gf+(f.w?':wght@'+f.w:'')+'&display=swap';
+  document.head.appendChild(l);fontLinks[f.id]=l;
+}
+{
+  const opts=list=>list.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+  const grp=(label,list)=>`<optgroup label="${label}">${opts(list)}</optgroup>`;
+  $('sThD').innerHTML=grp('Dark',THEMES.filter(t=>t.group==='dark'))+grp('Retro CRT',THEMES.filter(t=>t.group==='crt'));
+  $('sThL').innerHTML=opts(THEMES.filter(t=>t.group==='light'));
+  $('sFont').innerHTML=grp('Built in',FONTS.filter(f=>!f.web))+grp('Web fonts',FONTS.filter(f=>f.web));
+}
+
+/* ---------- Sounds (synthesized, soft) ---------- */
+let ac;
+function getAC(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function tone(...a){try{_tone(...a)}catch{}}
+function _tone(f,d=.07,t='sine',g=.12,at=0,f2){
+  if(!S.snd||!S.vol)return;
+  getAC();
+  const t0=ac.currentTime+at,o=ac.createOscillator(),gn=ac.createGain(),lp=ac.createBiquadFilter();
+  lp.type='lowpass';lp.frequency.value=2400;
+  o.type=t;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
+  gn.gain.setValueAtTime(0,t0);gn.gain.linearRampToValueAtTime(g*S.vol*2,t0+.005);gn.gain.exponentialRampToValueAtTime(.0001,t0+d);
+  o.connect(lp).connect(gn).connect(ac.destination);o.start(t0);o.stop(t0+d+.02);
+}
+const snd={
+  click:()=>tone(520,.06,'triangle',.1,0,380),
+  on:()=>{tone(440,.08,'sine',.1);tone(660,.11,'sine',.1,.06)},
+  off:()=>{tone(600,.08,'sine',.1);tone(400,.11,'sine',.1,.06)},
+  run:()=>{tone(392,.09,'triangle',.1);tone(587,.14,'triangle',.1,.07)},
+  ok:()=>{tone(523,.1,'sine',.1);tone(784,.16,'sine',.1,.08)},
+  err:()=>tone(180,.2,'triangle',.14,0,120),
+  open:()=>tone(330,.1,'sine',.1,0,440)
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button');
+  if(el&&!el.dataset.q)snd.click();
+});
+document.addEventListener('change',e=>{if(e.target.classList.contains('sw'))e.target.checked?snd.on():snd.off()});
+
+
+/* ---------- Uiua primitives (generated from the interpreter) ---------- */
+const PRIMS=[{"args":1,"ascii":null,"class":"Arguments","doc":"Do nothing with one value","exp":false,"glyph":"∘","margs":null,"name":"identity","outputs":1},{"args":1,"ascii":null,"class":"Arguments","doc":"Discard the first argument","exp":false,"glyph":"◌","margs":null,"name":"pop","outputs":0},{"args":null,"ascii":null,"class":"Arguments","doc":"Call a function with the same array as all arguments","exp":false,"glyph":"˙","margs":1,"name":"self","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Call a function with its arguments swapped","exp":false,"glyph":"˜","margs":1,"name":"backward","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Skip the first argument and call a function on later arguments","exp":false,"glyph":"⊙","margs":1,"name":"dip","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Discard the first argument then call a function","exp":false,"glyph":"⋅","margs":1,"name":"gap","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Call a function but keep its first argument before its outputs","exp":false,"glyph":"⟜","margs":1,"name":"on","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Call a function but keep its last argument after its outputs","exp":false,"glyph":"⊸","margs":1,"name":"by","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Call a function but keep its last argument before its outputs","exp":false,"glyph":"⤙","margs":1,"name":"with","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Call a function but keep its first argument after its outputs","exp":false,"glyph":"⤚","margs":1,"name":"off","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Keep all arguments to a function before the outputs","exp":true,"glyph":"◠","margs":1,"name":"above","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Keep all arguments to a function after the outputs","exp":false,"glyph":"◡","margs":1,"name":"below","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Call a function on two sets of values","exp":false,"glyph":"∩","margs":1,"name":"both","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Call two functions on the same values","exp":false,"glyph":"⊃","margs":2,"name":"fork","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Call two functions on two distinct sets of values","exp":false,"glyph":"⊓","margs":2,"name":"bracket","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Logical not","exp":false,"glyph":"¬","margs":null,"name":"not","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Numerical sign (1, ¯1, or 0)","exp":false,"glyph":"±","margs":null,"name":"sign","outputs":1},{"args":1,"ascii":"`","class":"MonadicPervasive","doc":"Negate a number","exp":false,"glyph":"¯","margs":null,"name":"negate","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Get the reciprocal of a number","exp":false,"glyph":"⨪","margs":null,"name":"reciprocal","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Get the absolute value of a number","exp":false,"glyph":"⌵","margs":null,"name":"absolute value","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Take the square root of a number","exp":false,"glyph":"√","margs":null,"name":"sqrt","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Get the exponential of a number","exp":false,"glyph":"ₑ","margs":null,"name":"exponential","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Get the sine of a number","exp":false,"glyph":"∿","margs":null,"name":"sine","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Get the cosine of a number","exp":false,"glyph":null,"margs":null,"name":"cos","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Get the tangent of a number","exp":false,"glyph":null,"margs":null,"name":"tan","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Get the hyperbolic sine of a number","exp":false,"glyph":null,"margs":null,"name":"sinh","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Get the hyperbolic cosine of a number","exp":false,"glyph":null,"margs":null,"name":"cosh","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Get the hyperbolic tangent of a number","exp":false,"glyph":null,"margs":null,"name":"tanh","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Round to the nearest integer towards ¯∞","exp":false,"glyph":"⌊","margs":null,"name":"floor","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Round to the nearest integer towards ∞","exp":false,"glyph":"⌈","margs":null,"name":"ceiling","outputs":1},{"args":1,"ascii":null,"class":"MonadicPervasive","doc":"Round to the nearest integer","exp":false,"glyph":"⁅","margs":null,"name":"round","outputs":1},{"args":2,"ascii":"=","class":"DyadicPervasive","doc":"Compare for equality","exp":false,"glyph":"=","margs":null,"name":"equals","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Compare for inequality","exp":false,"glyph":"≠","margs":null,"name":"not equals","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Compare for less than","exp":false,"glyph":"<","margs":null,"name":"less than","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Compare for less than or equal","exp":false,"glyph":"≤","margs":null,"name":"less or equal","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Compare for greater than","exp":false,"glyph":">","margs":null,"name":"greater than","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Compare for greater than or equal","exp":false,"glyph":"≥","margs":null,"name":"greater or equal","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Add values","exp":false,"glyph":"+","margs":null,"name":"add","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Subtract values","exp":false,"glyph":"-","margs":null,"name":"subtract","outputs":1},{"args":2,"ascii":"*","class":"DyadicPervasive","doc":"Multiply values","exp":false,"glyph":"×","margs":null,"name":"multiply","outputs":1},{"args":2,"ascii":null,"class":"GeometricAlgebra","doc":"Take the inner product of two multivectors","exp":true,"glyph":"⨰","margs":null,"name":"inner product","outputs":1},{"args":2,"ascii":null,"class":"GeometricAlgebra","doc":"Take the outer product of two multivectors","exp":true,"glyph":"⨱","margs":null,"name":"outer product","outputs":1},{"args":2,"ascii":"%","class":"DyadicPervasive","doc":"Divide values","exp":false,"glyph":"÷","margs":null,"name":"divide","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Modulo values","exp":false,"glyph":"◿","margs":null,"name":"modulo","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Logical OR and greatest common divisor","exp":true,"glyph":"∨","margs":null,"name":"or","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Raise a value to a power","exp":false,"glyph":"ⁿ","margs":null,"name":"power","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Take the minimum of two arrays","exp":false,"glyph":"↧","margs":null,"name":"minimum","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Take the maximum of two arrays","exp":false,"glyph":"↥","margs":null,"name":"maximum","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Take the arctangent of two numbers","exp":false,"glyph":"∠","margs":null,"name":"atangent","outputs":1},{"args":2,"ascii":null,"class":"DyadicPervasive","doc":"Make a complex number","exp":false,"glyph":"ℂ","margs":null,"name":"complex","outputs":1},{"args":1,"ascii":null,"class":"GeometricAlgebra","doc":"Create a multivector","exp":true,"glyph":"𝕍","margs":null,"name":"multivector","outputs":1},{"args":0,"ascii":null,"class":"RNG","doc":"Generate a random number in the range [0, 1)","exp":false,"glyph":"⚂","margs":null,"name":"random","outputs":1},{"args":2,"ascii":null,"class":"RNG","doc":"Generate an array of random numbers with a seed","exp":false,"glyph":null,"margs":null,"name":"gen","outputs":1},{"args":3,"ascii":null,"class":"RNG","doc":"Generate random noise","exp":true,"glyph":null,"margs":null,"name":"noise","outputs":1},{"args":0,"ascii":null,"class":"Constant","doc":"The number of radians in a quarter circle","exp":false,"glyph":"η","margs":null,"name":"eta","outputs":1},{"args":0,"ascii":null,"class":"Constant","doc":"The ratio of a circle's circumference to its diameter","exp":false,"glyph":"π","margs":null,"name":"pi","outputs":1},{"args":0,"ascii":null,"class":"Constant","doc":"The ratio of a circle's circumference to its radius","exp":false,"glyph":"τ","margs":null,"name":"tau","outputs":1},{"args":0,"ascii":null,"class":"Constant","doc":"The biggest number","exp":false,"glyph":"∞","margs":null,"name":"infinity","outputs":1},{"args":0,"ascii":null,"class":"Debug","doc":"Debug print all arguments without consuming them","exp":false,"glyph":"?","margs":null,"name":"args","outputs":0},{"args":0,"ascii":null,"class":"Debug","doc":"Preprocess and print all arguments without popping them","exp":false,"glyph":null,"margs":1,"name":"dump","outputs":0},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Get the number of rows in an array","exp":false,"glyph":"⧻","margs":null,"name":"length","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Get the dimensions of an array","exp":false,"glyph":"△","margs":null,"name":"shape","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Make an array of all natural numbers less than a number","exp":false,"glyph":"⇡","margs":null,"name":"range","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Get the first row of an array","exp":false,"glyph":"⊢","margs":null,"name":"first","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Get the last row of an array","exp":false,"glyph":"⊣","margs":null,"name":"last","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Reverse the rows of an array","exp":false,"glyph":"⇌","margs":null,"name":"reverse","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Make an array 1-dimensional","exp":false,"glyph":"♭","margs":null,"name":"deshape","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Add a length-1 axis to an array","exp":false,"glyph":"¤","margs":null,"name":"fix","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Encode an array as bits (LSB-first)","exp":false,"glyph":"⋯","margs":null,"name":"bits","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Rotate the shape of an array","exp":false,"glyph":"⍉","margs":null,"name":"transpose","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Sort an array","exp":false,"glyph":"⍆","margs":null,"name":"sort","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Get the indices into an array if it were sorted ascending","exp":false,"glyph":"⍏","margs":null,"name":"rise","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Get the indices into an array if it were sorted descending","exp":false,"glyph":"⍖","margs":null,"name":"fall","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Get indices where array values are not equal to zero","exp":false,"glyph":"⊚","margs":null,"name":"where","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Remove duplicate rows from an array","exp":false,"glyph":"◴","margs":null,"name":"deduplicate","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Assign a unique index to each unique row in an array","exp":false,"glyph":"⊛","margs":null,"name":"classify","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Mark each row of an array with its occurrence count","exp":false,"glyph":"⧆","margs":null,"name":"occurrences","outputs":1},{"args":1,"ascii":null,"class":"MonadicArray","doc":"Turn an array into a box","exp":false,"glyph":"□","margs":null,"name":"box","outputs":1},{"args":1,"ascii":null,"class":"Encoding","doc":"Parse a string as a number","exp":false,"glyph":"⋕","margs":null,"name":"parse","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Check if two arrays are exactly the same","exp":false,"glyph":"≍","margs":null,"name":"match","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Combine two arrays as rows of a new array","exp":false,"glyph":"⊟","margs":null,"name":"couple","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Append two arrays end-to-end","exp":false,"glyph":"⊂","margs":null,"name":"join","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Select multiple rows from an array","exp":false,"glyph":"⊏","margs":null,"name":"select","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Index a row or elements from an array","exp":false,"glyph":"⊡","margs":null,"name":"pick","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Change the shape of an array","exp":false,"glyph":"↯","margs":null,"name":"reshape","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Take the first n rows of an array","exp":false,"glyph":"↙","margs":null,"name":"take","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Drop the first n rows of an array","exp":false,"glyph":"↘","margs":null,"name":"drop","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Rotate the elements of an array by n","exp":false,"glyph":"↻","margs":null,"name":"rotate","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Change the order of the axes of an array","exp":false,"glyph":"⤸","margs":null,"name":"orient","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Discard or copy some rows of an array","exp":false,"glyph":"▽","margs":null,"name":"keep","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Find the occurrences of one array in another","exp":false,"glyph":"⌕","margs":null,"name":"find","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Mask the occurrences of one array in another","exp":false,"glyph":"⦷","margs":null,"name":"mask","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Check if each row of one array exists in another","exp":false,"glyph":"∊","margs":null,"name":"memberof","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Find the first index in an array of each row of another array","exp":false,"glyph":"⊗","margs":null,"name":"indexin","outputs":1},{"args":2,"ascii":null,"class":"DyadicArray","doc":"Get the base digits of a number","exp":false,"glyph":"⊥","margs":null,"name":"base","outputs":1},{"args":null,"ascii":null,"class":"IteratingModifier","doc":"Apply a reducing function to an array","exp":false,"glyph":"/","margs":1,"name":"reduce","outputs":1},{"args":null,"ascii":null,"class":"IteratingModifier","doc":"Apply a function to aggregate arrays","exp":false,"glyph":"∧","margs":1,"name":"fold","outputs":1},{"args":1,"ascii":null,"class":"IteratingModifier","doc":"Reduce, but keep intermediate values","exp":false,"glyph":"\\","margs":1,"name":"scan","outputs":1},{"args":null,"ascii":null,"class":"MappingModifier","doc":"Apply a function to each row of an array or arrays","exp":false,"glyph":"≡","margs":1,"name":"rows","outputs":1},{"args":null,"ascii":null,"class":"MappingModifier","doc":"Apply a function to each unboxed row of an array and re-box the results","exp":false,"glyph":"⍚","margs":1,"name":"inventory","outputs":1},{"args":null,"ascii":null,"class":"MappingModifier","doc":"Apply a function to each combination of rows of some arrays","exp":false,"glyph":"⊞","margs":1,"name":"table","outputs":1},{"args":null,"ascii":null,"class":"MappingModifier","doc":"Get permutations or combinations of an array","exp":false,"glyph":"⧅","margs":1,"name":"tuples","outputs":1},{"args":2,"ascii":null,"class":"MappingModifier","doc":"Call a function on windows of an array","exp":false,"glyph":"⧈","margs":1,"name":"stencil","outputs":1},{"args":null,"ascii":null,"class":"IteratingModifier","doc":"Repeat a function a number of times","exp":false,"glyph":"⍥","margs":1,"name":"repeat","outputs":1},{"args":null,"ascii":null,"class":"MappingModifier","doc":"Group elements of an array into buckets by index","exp":false,"glyph":"⊕","margs":1,"name":"group","outputs":1},{"args":null,"ascii":null,"class":"MappingModifier","doc":"Group sequential sections of an array","exp":false,"glyph":"⊜","margs":1,"name":"partition","outputs":1},{"args":null,"ascii":null,"class":"OtherModifier","doc":"Call a function with its arguments' axes reversed","exp":false,"glyph":"⧋","margs":1,"name":"evert","outputs":1},{"args":null,"ascii":null,"class":"OtherModifier","doc":"Unbox the arguments to a function before calling it","exp":false,"glyph":"◇","margs":1,"name":"content","outputs":1},{"args":null,"ascii":null,"class":"Arguments","doc":"Call a function skipping the second argument","exp":true,"glyph":"∪","margs":1,"name":"reach","outputs":1},{"args":null,"ascii":null,"class":"InversionModifier","doc":"Define the various inverses of a function","exp":false,"glyph":"⌅","margs":1,"name":"obverse","outputs":1},{"args":null,"ascii":null,"class":"InversionModifier","doc":"Invert the behavior of a function","exp":false,"glyph":"°","margs":1,"name":"un","outputs":1},{"args":null,"ascii":null,"class":"InversionModifier","doc":"Invert the behavior of a function, treating its first argument as a constant","exp":false,"glyph":"⌝","margs":1,"name":"anti","outputs":1},{"args":null,"ascii":null,"class":"InversionModifier","doc":"Operate on a transformed array, then reverse the transformation","exp":false,"glyph":"⍜","margs":2,"name":"under","outputs":1},{"args":null,"ascii":null,"class":"IteratingModifier","doc":"Repeat a function while a condition holds","exp":false,"glyph":"⍢","margs":2,"name":"do","outputs":1},{"args":null,"ascii":null,"class":"OtherModifier","doc":"Set the fill value for a function","exp":false,"glyph":"⬚","margs":2,"name":"fill","outputs":1},{"args":null,"ascii":null,"class":"OtherModifier","doc":"Call the function at the given index","exp":false,"glyph":"⨬","margs":2,"name":"switch","outputs":1},{"args":null,"ascii":null,"class":"Misc","doc":"Call a function and catch errors","exp":false,"glyph":"⍣","margs":2,"name":"try","outputs":1},{"args":null,"ascii":null,"class":"Misc","doc":"Choose different cases based on pattern matching","exp":true,"glyph":"⍡","margs":2,"name":"pattern","outputs":1},{"args":null,"ascii":null,"class":"Misc","doc":"Call a pattern matching case","exp":false,"glyph":"⍩","margs":1,"name":"case","outputs":1},{"args":2,"ascii":null,"class":"Misc","doc":"Throw an error if a condition is not met","exp":false,"glyph":"⍤","margs":null,"name":"assert","outputs":0},{"args":2,"ascii":null,"class":"Misc","doc":"Validate a value's type and/or shape","exp":true,"glyph":"⊨","margs":null,"name":"validate","outputs":1},{"args":null,"ascii":null,"class":"OtherModifier","doc":"Memoize a function","exp":false,"glyph":null,"margs":1,"name":"memo","outputs":1},{"args":null,"ascii":null,"class":"Comptime","doc":"Run a function at compile time","exp":false,"glyph":null,"margs":1,"name":"comptime","outputs":1},{"args":null,"ascii":null,"class":"Thread","doc":"Spawn a thread","exp":false,"glyph":null,"margs":1,"name":"spawn","outputs":1},{"args":null,"ascii":null,"class":"Thread","doc":"Spawn a thread in a thread pool","exp":false,"glyph":null,"margs":1,"name":"pool","outputs":1},{"args":1,"ascii":null,"class":"Thread","doc":"Wait for a thread to finish and return its results","exp":false,"glyph":null,"margs":null,"name":"wait","outputs":1},{"args":2,"ascii":null,"class":"Thread","doc":"Send a value to a thread","exp":false,"glyph":null,"margs":null,"name":"send","outputs":0},{"args":1,"ascii":null,"class":"Thread","doc":"Receive a value from a thread","exp":false,"glyph":null,"margs":null,"name":"recv","outputs":1},{"args":1,"ascii":null,"class":"Thread","doc":"Try to receive a value from a thread","exp":false,"glyph":null,"margs":null,"name":"tryrecv","outputs":1},{"args":2,"ascii":null,"class":"Algorithm","doc":"Match a regex pattern","exp":false,"glyph":null,"margs":null,"name":"regex","outputs":1},{"args":1,"ascii":null,"class":"Algorithm","doc":"Convert a color array from RGB to HSV","exp":false,"glyph":null,"margs":null,"name":"hsv","outputs":1},{"args":1,"ascii":null,"class":"Algorithm","doc":"Convert a color array from RGB to Oklch","exp":false,"glyph":null,"margs":null,"name":"oklch","outputs":1},{"args":1,"ascii":null,"class":"Encoding","doc":"Convert a string to UTF-8 bytes","exp":false,"glyph":null,"margs":null,"name":"utf₈","outputs":1},{"args":1,"ascii":null,"class":"Encoding","doc":"Convert a string to a list of UTF-8 grapheme clusters","exp":false,"glyph":null,"margs":null,"name":"graphemes","outputs":1},{"args":1,"ascii":null,"class":"Misc","doc":"Check the type of an array","exp":false,"glyph":null,"margs":null,"name":"type","outputs":1},{"args":0,"ascii":null,"class":"Time","doc":"Get the current time in seconds","exp":false,"glyph":null,"margs":null,"name":"now","outputs":1},{"args":1,"ascii":null,"class":"Time","doc":"Get the date and time information from a time","exp":false,"glyph":null,"margs":null,"name":"datetime","outputs":1},{"args":0,"ascii":null,"class":"Time","doc":"Get the local timezone offset","exp":false,"glyph":null,"margs":null,"name":"timezone","outputs":1},{"args":2,"ascii":null,"class":"Map","doc":"Create a hashmap from a list of keys and list values","exp":false,"glyph":null,"margs":null,"name":"map","outputs":1},{"args":3,"ascii":null,"class":"Map","doc":"Insert a key-value pair into a map array","exp":false,"glyph":null,"margs":null,"name":"insert","outputs":1},{"args":2,"ascii":null,"class":"Map","doc":"Check if a map array has a key","exp":false,"glyph":null,"margs":null,"name":"has","outputs":1},{"args":2,"ascii":null,"class":"Map","doc":"Get the value corresponding to a key in a map array","exp":false,"glyph":null,"margs":null,"name":"get","outputs":1},{"args":2,"ascii":null,"class":"Map","doc":"Remove the value corresponding to a key from a map array","exp":false,"glyph":null,"margs":null,"name":"remove","outputs":1},{"args":0,"ascii":null,"class":"Comptime","doc":"Convert a string into code at compile time","exp":true,"glyph":null,"margs":1,"name":"quote","outputs":1},{"args":1,"ascii":null,"class":"Algorithm","doc":"Run the Fast Fourier Transform on an array","exp":false,"glyph":null,"margs":null,"name":"fft","outputs":1},{"args":null,"ascii":null,"class":"Algorithm","doc":"Find the shortest path between two things","exp":false,"glyph":null,"margs":2,"name":"path","outputs":2},{"args":null,"ascii":null,"class":"Algorithm","doc":"Execute a recursive or tree algorithm","exp":true,"glyph":null,"margs":3,"name":"recur","outputs":1},{"args":null,"ascii":null,"class":"Algorithm","doc":"Calculate the derivative of a mathematical expression","exp":true,"glyph":"∂","margs":1,"name":"derivative","outputs":1},{"args":null,"ascii":null,"class":"Algorithm","doc":"Calculate an antiderivative of a mathematical expression","exp":true,"glyph":"∫","margs":1,"name":"integral","outputs":1},{"args":1,"ascii":null,"class":"Encoding","doc":"Encode an array into a JSON string","exp":false,"glyph":null,"margs":null,"name":"json","outputs":1},{"args":1,"ascii":null,"class":"Encoding","doc":"Encode an array into a CSV string","exp":false,"glyph":null,"margs":null,"name":"csv","outputs":1},{"args":1,"ascii":null,"class":"Encoding","doc":"Encode an array into XLSX bytes","exp":false,"glyph":null,"margs":null,"name":"xlsx","outputs":1},{"args":1,"ascii":null,"class":"Encoding","doc":"Encode an array into a compact binary representation","exp":true,"glyph":null,"margs":null,"name":"binary","outputs":1},{"args":2,"ascii":null,"class":"Encoding","doc":"Compress bytes according to some algorithm","exp":false,"glyph":null,"margs":null,"name":"compress","outputs":1},{"args":1,"ascii":null,"class":"Misc","doc":"Convert a value to its code representation","exp":false,"glyph":null,"margs":null,"name":"repr","outputs":1},{"args":1,"ascii":null,"class":"Misc","doc":"Convert a value to its pretty-printed output representation","exp":false,"glyph":null,"margs":null,"name":"pretty","outputs":1},{"args":2,"ascii":null,"class":"Encoding","doc":"Convert a value to a byte representation","exp":true,"glyph":null,"margs":null,"name":"bytes","outputs":1},{"args":2,"ascii":null,"class":"Encoding","doc":"Encode an image into a byte array with the specified format","exp":false,"glyph":null,"margs":null,"name":"img","outputs":1},{"args":2,"ascii":null,"class":"Encoding","doc":"Encode an array of image frames in a GIF-encoded byte array","exp":false,"glyph":null,"margs":null,"name":"gif","outputs":1},{"args":2,"ascii":null,"class":"Encoding","doc":"Encode an array of image frames in an APNG-encoded byte array","exp":false,"glyph":null,"margs":null,"name":"apng","outputs":1},{"args":3,"ascii":null,"class":"Encoding","doc":"Encode audio into a byte array","exp":false,"glyph":null,"margs":null,"name":"audio","outputs":1},{"args":0,"ascii":null,"class":"Environment","doc":"Get the current operating system","exp":false,"glyph":null,"margs":null,"name":"os","outputs":1},{"args":0,"ascii":null,"class":"Environment","doc":"Get the current operating system family","exp":false,"glyph":null,"margs":null,"name":"osfamily","outputs":1},{"args":0,"ascii":null,"class":"Environment","doc":"Get the current architecture","exp":false,"glyph":null,"margs":null,"name":"arch","outputs":1},{"args":0,"ascii":null,"class":"Environment","doc":"Get the DLL extension for the current platform","exp":false,"glyph":null,"margs":null,"name":"dllext","outputs":1},{"args":0,"ascii":null,"class":"Environment","doc":"Get the executable extension for the current platform","exp":false,"glyph":null,"margs":null,"name":"exeext","outputs":1},{"args":0,"ascii":null,"class":"Environment","doc":"Get the primary path separator for the current platform","exp":false,"glyph":null,"margs":null,"name":"pathsep","outputs":1},{"args":0,"ascii":null,"class":"Environment","doc":"Get the number of processors on the current system","exp":false,"glyph":null,"margs":null,"name":"numprocs","outputs":1},{"args":2,"ascii":null,"class":"Encoding","doc":"Render text into an image array","exp":true,"glyph":null,"margs":null,"name":"layout","outputs":1},{"args":1,"ascii":null,"class":"Encoding","doc":"Project a voxel array to an image","exp":true,"glyph":null,"margs":null,"name":"voxels","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Print a nicely formatted representation of a value to stdout","exp":false,"glyph":null,"margs":null,"name":"&s","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Print a value to stdout","exp":false,"glyph":null,"margs":null,"name":"&pf","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Print a value to stdout followed by a newline","exp":false,"glyph":null,"margs":null,"name":"&p","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Print a value to stderr","exp":false,"glyph":null,"margs":null,"name":"&epf","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Print a value to stderr followed by a newline","exp":false,"glyph":null,"margs":null,"name":"&ep","outputs":0},{"args":0,"ascii":null,"class":"Sys","doc":"Read a line from stdin","exp":false,"glyph":null,"margs":null,"name":"&sc","outputs":1},{"args":0,"ascii":null,"class":"Sys","doc":"Get the size of the terminal","exp":false,"glyph":null,"margs":null,"name":"&ts","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Exit the program with a status code","exp":false,"glyph":null,"margs":null,"name":"&exit","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Set the terminal to raw mode","exp":false,"glyph":null,"margs":null,"name":"&raw","outputs":0},{"args":0,"ascii":null,"class":"Sys","doc":"Get the command line arguments","exp":false,"glyph":null,"margs":null,"name":"&args","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Get the value of an environment variable","exp":false,"glyph":null,"margs":null,"name":"&var","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Run a command and wait for it to finish","exp":false,"glyph":null,"margs":null,"name":"&runi","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Run a command and wait for it to finish","exp":false,"glyph":null,"margs":null,"name":"&runc","outputs":3},{"args":1,"ascii":null,"class":"Sys","doc":"Run a command with streaming IO","exp":false,"glyph":null,"margs":null,"name":"&runs","outputs":3},{"args":1,"ascii":null,"class":"Sys","doc":"Change the current directory","exp":false,"glyph":null,"margs":null,"name":"&cd","outputs":0},{"args":0,"ascii":null,"class":"Sys","doc":"Get the contents of the clipboard","exp":false,"glyph":null,"margs":null,"name":"&clip","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Sleep for n seconds","exp":false,"glyph":null,"margs":null,"name":"&sl","outputs":0},{"args":2,"ascii":null,"class":"Sys","doc":"Read characters formed by n bytes from a stream","exp":false,"glyph":null,"margs":null,"name":"&rs","outputs":1},{"args":2,"ascii":null,"class":"Sys","doc":"Read n bytes from a stream","exp":false,"glyph":null,"margs":null,"name":"&rb","outputs":1},{"args":2,"ascii":null,"class":"Sys","doc":"Read from a stream until a delimiter is reached","exp":false,"glyph":null,"margs":null,"name":"&ru","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Read lines from a stream","exp":false,"glyph":null,"margs":1,"name":"&rl","outputs":1},{"args":2,"ascii":null,"class":"Sys","doc":"Write an array to a stream","exp":false,"glyph":null,"margs":null,"name":"&w","outputs":0},{"args":2,"ascii":null,"class":"Sys","doc":"Move to an absolute position in a file stream","exp":false,"glyph":null,"margs":null,"name":"&seek","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Invoke a path with the system's default program","exp":false,"glyph":null,"margs":null,"name":"&invk","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Close a stream by its handle","exp":false,"glyph":null,"margs":null,"name":"&cl","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Open a file and return a handle to it","exp":false,"glyph":null,"margs":null,"name":"&fo","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Create a file and return a handle to it","exp":false,"glyph":null,"margs":null,"name":"&fc","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Create a directory","exp":false,"glyph":null,"margs":null,"name":"&fmd","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Delete a file or directory","exp":false,"glyph":null,"margs":null,"name":"&fde","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Move a file or directory to the trash","exp":false,"glyph":null,"margs":null,"name":"&ftr","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Check if a file, directory, or symlink exists at a path","exp":false,"glyph":null,"margs":null,"name":"&fe","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"List the contents of a directory","exp":false,"glyph":null,"margs":null,"name":"&fld","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Check if a path is a file","exp":false,"glyph":null,"margs":null,"name":"&fif","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Read all the contents of a file into a string","exp":false,"glyph":null,"margs":null,"name":"&fras","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Read all the contents of a file into a byte array","exp":false,"glyph":null,"margs":null,"name":"&frab","outputs":1},{"args":2,"ascii":null,"class":"Sys","doc":"Write the entire contents of an array to a file","exp":false,"glyph":null,"margs":null,"name":"&fwa","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Show an image","exp":false,"glyph":null,"margs":null,"name":"&ims","outputs":0},{"args":2,"ascii":null,"class":"Sys","doc":"Show a gif","exp":false,"glyph":null,"margs":null,"name":"&gifs","outputs":0},{"args":2,"ascii":null,"class":"Sys","doc":"Show an APNG","exp":false,"glyph":null,"margs":null,"name":"&apngs","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Play some audio","exp":false,"glyph":null,"margs":null,"name":"&ap","outputs":0},{"args":0,"ascii":null,"class":"Sys","doc":"Get the sample rate of the audio output backend","exp":false,"glyph":null,"margs":null,"name":"&asr","outputs":1},{"args":0,"ascii":null,"class":"Sys","doc":"Synthesize and stream audio","exp":false,"glyph":null,"margs":1,"name":"&ast","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Create a TCP listener and bind it to an address","exp":false,"glyph":null,"margs":null,"name":"&tcpl","outputs":1},{"args":3,"ascii":null,"class":"Sys","doc":"Create a TLS listener and bind it to an address","exp":false,"glyph":null,"margs":null,"name":"&tlsl","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Accept a connection with a TCP or TLS listener","exp":false,"glyph":null,"margs":null,"name":"&tcpa","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Create a TCP socket and connect it to an address","exp":false,"glyph":null,"margs":null,"name":"&tcpc","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Create a TCP socket with TLS support","exp":false,"glyph":null,"margs":null,"name":"&tlsc","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Set a TCP socket to non-blocking mode","exp":false,"glyph":null,"margs":null,"name":"&tcpsnb","outputs":1},{"args":2,"ascii":null,"class":"Sys","doc":"Set the read timeout of a TCP socket in seconds","exp":false,"glyph":null,"margs":null,"name":"&tcpsrt","outputs":0},{"args":2,"ascii":null,"class":"Sys","doc":"Set the write timeout of a TCP socket in seconds","exp":false,"glyph":null,"margs":null,"name":"&tcpswt","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Get the connection address of a TCP socket","exp":false,"glyph":null,"margs":null,"name":"&tcpaddr","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Fetch data from a url","exp":true,"glyph":null,"margs":null,"name":"&fetch","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Bind a UDP socket","exp":false,"glyph":null,"margs":null,"name":"&udpb","outputs":1},{"args":1,"ascii":null,"class":"Sys","doc":"Receive a single message from a UDP socket","exp":false,"glyph":null,"margs":null,"name":"&udpr","outputs":2},{"args":3,"ascii":null,"class":"Sys","doc":"Send a message on a UDP socket","exp":false,"glyph":null,"margs":null,"name":"&udps","outputs":0},{"args":2,"ascii":null,"class":"Sys","doc":"Set the maximum message length for incoming messages","exp":false,"glyph":null,"margs":null,"name":"&udpsml","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Capture an image from a webcam","exp":false,"glyph":null,"margs":null,"name":"&camcap","outputs":1},{"args":0,"ascii":null,"class":"Sys","doc":"List names of available webcams","exp":false,"glyph":null,"margs":null,"name":"&camlist","outputs":1},{"args":2,"ascii":null,"class":"Sys","doc":"Call a foreign function interface","exp":true,"glyph":null,"margs":null,"name":"&ffi","outputs":1},{"args":2,"ascii":null,"class":"Sys","doc":"Copy data from a pointer into an array","exp":true,"glyph":null,"margs":null,"name":"&memcpy","outputs":1},{"args":3,"ascii":null,"class":"Sys","doc":"Write data from an array into a pointer","exp":true,"glyph":null,"margs":null,"name":"&memset","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Free a pointer","exp":true,"glyph":null,"margs":null,"name":"&memfree","outputs":0},{"args":1,"ascii":null,"class":"Sys","doc":"Allocate memory for the given number of bytes and return a pointer to it","exp":true,"glyph":null,"margs":null,"name":"&malloc","outputs":1}];
+const kindOf=p=>p.margs>=2?'m2':p.margs===1?'m1':p.args===0?'p0':p.args===1?'p1':p.args>=2?'p2':'p1';
+const BY_GLYPH=new Map(),BY_ASCII=new Map(),BY_NAME=new Map();
+PRIMS.forEach(p=>{p.kind=kindOf(p);if(p.glyph)BY_GLYPH.set(p.glyph,p);if(p.ascii)BY_ASCII.set(p.ascii,p);BY_NAME.set(p.name,p)});
+const WORDS=PRIMS.filter(p=>/^[a-z]+$/.test(p.name)&&!p.exp);
+/* a lowercase word becomes a primitive when it is a name, or a prefix of only one name */
+function primForWord(w){
+  if(BY_NAME.has(w))return BY_NAME.get(w);
+  if(w.length<2)return null;
+  const m=WORDS.filter(p=>p.name.startsWith(w));
+  return m.length===1||(m.length>1&&m.every(p=>p===m[0]))?m[0]:null;
+}
+
+/* ---------- Highlighting ---------- */
+const RX=/(#[^\n]*)|(\$ [^\n]*|\$?"(?:\\[\s\S]|[^"\\\n])*"?|@\\?[\s\S])|(¯?\d+(?:\.\d+)?(?:e¯?\d+)?|[₀-₉]+)|(&[a-z]+)|([A-Za-z][A-Za-z]*!*)|([←↚]|[()[\]{}|_^~]|=\s*~)|([\s\S])/gu;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function highlight(src){
+  let out='',m;RX.lastIndex=0;
+  while((m=RX.exec(src))){
+    const t=m[0];
+    if(m[1])out+=`<span class=c>${esc(t)}</span>`;
+    else if(m[2])out+=`<span class=s>${esc(t)}</span>`;
+    else if(m[3])out+=`<span class=${/^[₀-₉]/.test(t)?'sb':'n'}>${t}</span>`;
+    else if(m[4]){const p=BY_NAME.get(t);out+=p?`<span class=${p.kind}>${t}</span>`:esc(t)}
+    else if(m[5]){
+      const p=/^[a-z]/.test(t)?primForWord(t.replace(/!+$/,'')):null;
+      out+=p?`<span class=${p.kind}>${t}</span>`:esc(t);
+    }
+    else if(m[6])out+=`<span class=${/[←↚]/.test(t)?'ar':'pn'}>${esc(t)}</span>`;
+    else{const p=BY_GLYPH.get(t)||BY_ASCII.get(t);out+=p?`<span class=${p.kind}>${esc(t)}</span>`:esc(t)}
+  }
+  return out+'\n';
+}
+const ta=$('code'),hl=$('hl'),gut=$('gutter');
+function render(){
+  hl.innerHTML=highlight(ta.value);
+  const n=ta.value.split('\n').length;
+  gut.textContent=Array.from({length:n},(_,i)=>i+1).join('\n');
+  sync();
+}
+function sync(){hl.scrollTop=ta.scrollTop;hl.scrollLeft=ta.scrollLeft;gut.scrollTop=ta.scrollTop}
+ta.addEventListener('scroll',sync);
+
+/* ---------- Glyph bar, tooltips and name hints ---------- */
+const tip=$('tip');
+const tipHtml=p=>`${p.glyph?`<span class="g ${p.kind}">${esc(p.glyph)}</span>`:''}<b>${esc(p.name)}</b>${p.ascii?` <span class=mut>(or ${esc(p.ascii)})</span>`:''}<small>${esc(p.doc)}</small>`;
+function showTip(el,p){
+  tip.innerHTML=tipHtml(p);tip.hidden=false;
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth;
+  tip.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';tip.style.top=(r.bottom+6)+'px';
+}
+{
+  const gb=$('gb');let last=null;
+  PRIMS.filter(p=>p.glyph&&!p.exp).forEach(p=>{
+    const grp=p.class==='Arguments'||p.class==='Constant'||p.class==='RNG'||p.class==='Debug'?'a':/Pervasive/.test(p.class)?'b':/Array|Encoding/.test(p.class)?'c':'d';
+    if(last&&grp!==last){const s=document.createElement('span');s.className='gsep';gb.appendChild(s)}
+    last=grp;
+    const b=document.createElement('button');b.textContent=p.glyph;b.className=p.kind;b.dataset.q=1;b.setAttribute('aria-label',p.name);
+    b.onmouseenter=()=>showTip(b,p);b.onmouseleave=()=>tip.hidden=true;
+    b.onmousedown=e=>e.preventDefault();
+    b.onclick=()=>{const s=ta.selectionStart,e=ta.selectionEnd;edit(s,e,p.glyph,s+p.glyph.length,s+p.glyph.length);tone(700+Math.random()*80,.04,'sine',.06)};
+    gb.appendChild(b);
+  });
+  const arrow=document.createElement('button');arrow.textContent='←';arrow.className='ar';arrow.dataset.q=1;
+  arrow.onmouseenter=()=>showTip(arrow,{name:'binding',doc:'Give a name to a value or function: Name ← …',kind:'ar',glyph:'←'});arrow.onmouseleave=()=>tip.hidden=true;
+  arrow.onmousedown=e=>e.preventDefault();
+  arrow.onclick=()=>{const s=ta.selectionStart,e=ta.selectionEnd;edit(s,e,'← ',s+2,s+2)};
+  const sp=document.createElement('span');sp.className='gsep';gb.append(sp,arrow);
+}
+function hintWord(){
+  const v=ta.value,i=ta.selectionStart,m=/([a-z]+)$/.exec(v.slice(Math.max(0,i-30),i));
+  if(!m)return;
+  const p=primForWord(m[1]);
+  if(p&&p.glyph)setStatus(`${m[1]} → ${p.glyph} ${p.name}`);
+}
+
+/* ---------- Examples and files (kept in this browser) ---------- */
+const EX={
+"Hello Uiua": "# Welcome to Uiua Coder Pro. Press Ctrl+Enter to run.\n# Uiua runs right to left. Type a name like \"range\" and it becomes ⇡ when you run.\n⇡10\n/+ ⇡10\n\"Hello, Uiua!\"\n",
+"Arrays and tables": "# Arrays: shape, reshape, transpose and tables\n△ [1_2_3 4_5_6]\n↯ 3_4 ⇡12\n⍉ ↯ 3_4 ⇡12\n˙⊞× +1⇡9      # a multiplication table\n",
+"Functions": "# Functions: bind a name with ←. Names start with a capital letter.\nSquare ← ×⟜∘\nAvg ← ÷⊃⧻/+\nSquare 12\nAvg [3 1 4 1 5 9 2 6]\n/+ ⇡101            # reduce: add 0 to 100\n\\+ +1⇡10           # scan: running totals\n⍥(×2) 10 1         # repeat: double ten times\n",
+"FizzBuzz": "# FizzBuzz: for each number, pick a branch with ⨬ switch\n≡(&p ⨬(∘|⋅\"Fizz\"|⋅\"Buzz\"|⋅\"FizzBuzz\") ⊸(+⊃(=0◿3)(×2=0◿5))) +1⇡15\n",
+"Primes and Fibonacci": "# Primes below 100: keep the numbers with exactly two divisors\n▽⊸≡(=2 /+ =0 ◿⊸(+1⇡)) +1⇡100\n# Fibonacci: repeat \"join the sum of the last two\" 13 times\n⍥(⊂⟜(/+↙¯2)) 13 [1 1]\n",
+"Text and input": "# Text and input. &sc reads one line from the input box under the output.\n# Type a sentence there and run again.\nLine ← &sc\n&p $\"You typed: _\" Line\nWords ← ⊜□ ⊸≠@  Line          # split on spaces\n&p $\"Words: _\" ⧻ Words\n&p $\"Reversed: _\" ⇌ Line\n&p $\"Longest word: _\" °□ ⊡ ⊢⍖ ≡◇⧻ ⟜∘ Words\n",
+"Mandelbrot image": "# The Mandelbrot set. Arrays of numbers between 0 and 1 are shown as images.\nXs ← -0.6 ×1.5 ÷200 -200 ⇡400\nYs ← ×1.2 ÷200 -200 ⇡400\nC  ← ⊞ℂ Ys Xs\nZ  ← ⍥(+C ⁿ2) 24 C\n<2 ⌵ Z\n",
+"Colour image": "# Colour images are arrays of [red green blue] values between 0 and 1\nX ← ÷300 ⇡300\nR ← ˙⊞× X\nG ← ˙⊞(÷2+) X\nB ← ¬ R\n⍉ [R G B]\n",
+"Game of Life animation": "# Conway's Game of Life, shown as an animation\nSum  ← /+ ≡↻ ♭₂ ˙⊞⊟ -1⇡3 ¤  # each cell plus its 8 neighbours\nStep ← ↥⊃(=3 Sum|×⊸(=4 Sum))\nGrid ← <0.35 gen 48_48 42      # a random start\nFrames ← ⍥(⊸Step) 80 Grid     # 80 generations\n≡(▽6 ≡▽6) Frames               # scale each frame up 6×\n",
+"Sound": "# Sound: a list of numbers between -1 and 1 at 44100 samples a second plays as audio\nT    ← ÷44100 ⇡22050       # half a second of time\nFade ← ⁿ2 ¬ ×2 T           # loud to quiet\nNote ← ×0.25 ×Fade ∿×τ×T   # a sine tone at a frequency\n♭ ≡Note [261.63 329.63 392 523.25] # C E G C\n",
+"Modules": "# Modules: ~ \"file.ua\" imports another file from the sidebar.\n# example.ua is built in, so this works straight away.\n~ \"example.ua\" ~ Square Double Increment\nSquare 7\nDouble [1 2 3]\nIncrement 41\n",
+"Files": "# Files: &fwa writes a file to the sidebar and &fras reads one back as text\n&fwa \"notes.txt\" \"Uiua was here\\nLine two\"\n&fras \"notes.txt\"\n⊜□ ⊸≠@\\n                 # split into lines\n"
+};
+let FILES=LS.get('ua.files',null),cur=LS.get('ua.cur',null),saveT,dirty=false;
+if(!FILES||typeof FILES!=='object'||!Object.keys(FILES).length)FILES={'main.ua':DEF};
+if(!(cur in FILES))cur=Object.keys(FILES)[0];
+function persist(){FILES[cur]=ta.value;LS.set('ua.files',FILES);LS.set('ua.cur',cur)}
+function setStatus(t){$('status').textContent=t}
+ta.addEventListener('input',()=>{dirty=true;render();clearTimeout(saveT);saveT=setTimeout(persist,200);setStatus('Edited');hintWord()});
+const MAC=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||'');
+function edit(a,b,txt,s,e){
+  ta.focus();ta.setSelectionRange(a,b);
+  let ok=false;try{ok=document.execCommand('insertText',false,txt)}catch{}
+  if(!ok)ta.setRangeText(txt,a,b,'end');
+  ta.setSelectionRange(s,e);ta.dispatchEvent(new Event('input'));
+}
+function lines(){
+  const v=ta.value,s=ta.selectionStart,e=ta.selectionEnd,ls=s?v.lastIndexOf('\n',s-1)+1:0;
+  let le=v.indexOf('\n',e>s&&v[e-1]==='\n'?e-1:e);if(le<0)le=v.length;
+  return{v,s,e,ls,le,block:v.slice(ls,le)};
+}
+function toggleComment(){
+  const L=lines(),ls=L.block.split('\n'),all=ls.every(l=>!l.trim()||/^\s*#/.test(l));
+  const n=ls.map(l=>!l.trim()?l:all?l.replace(/^(\s*)# ?/,'$1'):l.replace(/^(\s*)/,'$1# ')).join('\n');
+  edit(L.ls,L.le,n,L.ls,L.ls+n.length);
+}
+function indent(out){
+  const L=lines(),n=L.block.split('\n').map(l=>out?l.replace(/^( {1,2}|\t)/,''):'  '+l).join('\n');
+  if(L.s===L.e){const c=Math.max(L.ls,L.s-(L.block.length-n.length));edit(L.ls,L.le,n,c,c)}
+  else edit(L.ls,L.le,n,L.ls,L.ls+n.length);
+}
+function moveLine(d){
+  const L=lines(),v=L.v;
+  if(d<0){
+    if(!L.ls)return;
+    const ps=v.lastIndexOf('\n',L.ls-2)+1,prev=v.slice(ps,L.ls-1);
+    edit(ps,L.le,L.block+'\n'+prev,ps+L.s-L.ls,ps+L.e-L.ls);
+  }else{
+    if(L.le>=v.length)return;
+    let ne=v.indexOf('\n',L.le+1);if(ne<0)ne=v.length;
+    const next=v.slice(L.le+1,ne),o=L.ls+next.length+1;
+    edit(L.ls,ne,next+'\n'+L.block,o+L.s-L.ls,o+L.e-L.ls);
+  }
+}
+function dupLine(){const L=lines();edit(L.le,L.le,'\n'+L.block,L.s+L.block.length+1,L.e+L.block.length+1)}
+ta.addEventListener('keydown',e=>{
+  const mod=e.ctrlKey||e.metaKey;
+  if(e.key==='Tab'&&!mod&&!e.altKey){e.preventDefault();const s=ta.selectionStart,t=ta.selectionEnd;if(!e.shiftKey&&s===t)edit(s,t,'  ',s+2,s+2);else indent(e.shiftKey)}
+  else if(mod&&e.key==='/'){e.preventDefault();toggleComment()}
+  else if(e.altKey&&!mod&&e.shiftKey&&e.code==='ArrowDown'){e.preventDefault();dupLine()}
+  else if(e.altKey&&!mod&&!e.shiftKey&&(e.code==='ArrowUp'||e.code==='ArrowDown')){e.preventDefault();moveLine(e.code==='ArrowUp'?-1:1)}
+  else if(e.key==='Enter'&&!mod&&!e.altKey&&!e.shiftKey){
+    e.preventDefault();
+    const v=ta.value,a=ta.selectionStart,b=ta.selectionEnd,ls=a?v.lastIndexOf('\n',a-1)+1:0,line=v.slice(ls,a);
+    const more=/[([{]\s*$/.test(line)?'  ':'',t='\n'+line.match(/^\s*/)[0]+more;
+    edit(a,b,t,a+t.length,a+t.length);
+  }
+});
+function stepFile(d){const ks=Object.keys(FILES).sort(),i=ks.indexOf(cur);openFile(ks[(i+d+ks.length)%ks.length])}
+let svCb=null;
+function ask(cb){if(!dirty){cb();return}$('svName').textContent=cur;svCb=cb;$('sv').showModal()}
+const svDone=go=>{$('sv').close();const c=svCb;svCb=null;if(go&&c)c()};
+$('svSave').onclick=()=>{download();svDone(true)};$('svNo').onclick=()=>svDone(true);$('svCancel').onclick=()=>svDone(false);
+addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return;
+  const mod=(e.ctrlKey||e.metaKey)&&!e.altKey,alt=e.altKey&&!(e.ctrlKey||e.metaKey),k=e.key.toLowerCase();
+  let h=null;
+  if(mod&&k==='enter')h=run;
+  else if(alt&&e.code==='KeyF')h=formatNow;
+  else if(mod&&k==='s')h=download;
+  else if(mod&&k==='b')h=()=>$('bSide').click();
+  else if(mod&&k===',')h=()=>$('bSet').click();
+  else if(e.key==='F1')h=()=>$('bHelp').click();
+  else if(alt&&e.code==='KeyN')h=()=>ask(()=>newFile());
+  else if(alt&&e.code==='KeyC')h=()=>$('bClr').click();
+  else if(alt&&(e.code==='BracketLeft'||e.code==='BracketRight'))h=()=>stepFile(e.code==='BracketLeft'?-1:1);
+  if(h){e.preventDefault();h()}
+});
+addEventListener('beforeunload',persist);
+function listFiles(){
+  const box=$('files');box.innerHTML='';
+  Object.keys(FILES).sort().forEach(n=>{
+    const row=document.createElement('div');row.className='frow';
+    const b=document.createElement('button');b.textContent=n;b.dataset.q=1;if(n===cur)b.className='on';b.onclick=()=>openFile(n);
+    const x=document.createElement('button');x.textContent='×';x.title='Delete';x.className='fx';x.dataset.q=1;x.onclick=()=>delFile(n);
+    row.append(b,x);box.appendChild(row);
+  });
+}
+function load(n){dirty=false;cur=n;ta.value=FILES[n];$('fname').value=n;render();LS.set('ua.cur',n);listFiles()}
+function openFile(n){persist();load(n);snd.open();setStatus('Opened '+n)}
+function newFile(code='',base='untitled'){persist();let n=base+'.ua',i=2;while(n in FILES)n=base+(i++)+'.ua';FILES[n]=code;load(n);persist();ta.focus()}
+function delFile(n){
+  if(!confirm('Delete '+n+'?'))return;
+  persist();delete FILES[n];
+  if(!Object.keys(FILES).length)FILES['main.ua']='';
+  if(n===cur)load(Object.keys(FILES)[0]);else listFiles();
+  LS.set('ua.files',FILES);snd.off();
+}
+$('fname').addEventListener('change',()=>{
+  let n=$('fname').value.trim()||cur;if(!/\.\w+$/.test(n))n+='.ua';
+  if(n!==cur){
+    if(n in FILES&&!confirm(n+' already exists. Replace it?')){$('fname').value=cur;return}
+    FILES[n]=ta.value;delete FILES[cur];cur=n;
+  }
+  $('fname').value=cur;persist();listFiles();
+});
+function download(){
+  persist();const n=cur.split('/').pop(),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ta.value],{type:'text/plain'}));a.download=n;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);snd.ok();dirty=false;setStatus('Saved '+n);
+}
+$('bNew').onclick=()=>ask(()=>newFile());$('bDl').onclick=download;
+$('bImp').onclick=()=>$('fin').click();
+$('fin').onchange=async e=>{for(const f of e.target.files)FILES[f.name]=await f.text();e.target.value='';persist();listFiles();snd.ok();setStatus('Imported')};
+$('ex').onchange=e=>{const k=e.target.value;e.target.value='';if(!k)return;ask(()=>{newFile(EX[k],k.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));if(/&sc/.test(EX[k])&&!$('stdin').value.trim()){$('stdin').value='the quick brown fox jumps over the lazy dog';LS.set('ua.stdin',$('stdin').value)}snd.open()})};
+$('bSide').onclick=()=>$('side').classList.toggle('hide');
+
+
+/* ---------- Uiua engine: WebAssembly in a Web Worker (stoppable, UI stays responsive) ---------- */
+let UI=null,modP=null,spare=null;
+function loadEngine(){
+  if(modP)return modP;
+  modP=(async()=>{
+    let mod;
+    try{mod=await WebAssembly.compileStreaming(fetch('uiua.wasm'))}
+    catch{const r=await fetch('uiua.wasm');if(!r.ok)throw new Error('uiua.wasm: HTTP '+r.status);mod=await WebAssembly.compile(await r.arrayBuffer())}
+    await wasm_bindgen({module_or_path:mod});UI=wasm_bindgen;
+    $('uver').textContent=UI.version();
+    return mod;
+  })();
+  modP.then(()=>{$('loading')&&setStatus('Uiua '+UI.version()+' ready');spare=spare||spawn()},e=>{setStatus('Uiua could not load');out('Uiua could not start: '+(e&&e.message||e)+'\n'+(location.protocol==='file:'?'Open this app from a web server (for example GitHub Pages), not as a file.\n':''),'err')});
+  return modP;
+}
+function spawn(){
+  const w=new Worker('worker.js');
+  modP.then(mod=>w.postMessage({t:'init',module:mod}));
+  return w;
+}
+function formatCode(code){
+  if(!UI)return null;
+  try{const r=JSON.parse(UI.format(code));if(!r.ok)return null;let c=r.code;if(!code.endsWith('\n')&&c.endsWith('\n'))c=c.slice(0,-1);return c}catch{return null}
+}
+function applyFormat(){
+  const v=ta.value,c=formatCode(v);
+  if(c===null||c===v)return c!==null;
+  const pos=ta.selectionStart,before=v.slice(0,pos).split('\n'),line=before.length-1,col=before[line].length;
+  const ls=c.split('\n'),ln=Math.min(line,ls.length-1);
+  let p=ls.slice(0,ln).reduce((a,l)=>a+l.length+1,0)+Math.min(col,ls[ln].length);
+  edit(0,v.length,c,p,p);
+  return true;
+}
+async function formatNow(){
+  await loadEngine().catch(()=>{});
+  if(!UI)return;
+  const r=JSON.parse(UI.format(ta.value));
+  if(r.ok){applyFormat();snd.ok();setStatus('Formatted')}
+  else{snd.err();setStatus('Could not format: '+r.error.split('\n')[0])}
+}
+$('bFmt').onclick=formatNow;
+
+/* ---------- Run / Stop ---------- */
+const log=$('log');let outLen=0;
+function out(t,cls){
+  if(outLen>400000)return;
+  outLen+=t.length;
+  if(outLen>400000){t=t.slice(0,t.length-(outLen-400000))+'\n… output truncated (limit reached)\n';cls='mut'}
+  const s=document.createElement('span');if(cls)s.className=cls;s.textContent=t;log.appendChild(s);log.scrollTop=log.scrollHeight;
+}
+const MIME={png:'image/png',gif:'image/gif',wav:'audio/wav',svg:'image/svg+xml'};
+let urls=[],nMedia=0;
+function media(k,label,bytes,svg){
+  const blob=svg?new Blob([svg],{type:MIME.svg}):new Blob([bytes],{type:MIME[k]}),u=URL.createObjectURL(blob);urls.push(u);
+  const f=document.createElement('figure');f.className='media';f.style.margin='6px 0 8px';
+  let el;
+  if(k==='wav'){el=document.createElement('audio');el.controls=true;el.src=u}
+  else{el=document.createElement('img');el.src=u;el.alt=label||'image';el.title='Click to show full size';el.onclick=()=>el.classList.toggle('big');el.onload=()=>{if(el.naturalWidth>=256)el.style.imageRendering='auto';log.scrollTop=log.scrollHeight}}
+  const cap=document.createElement('figcaption'),a=document.createElement('a');
+  cap.textContent=label||'';a.href=u;a.download=(label||'uiua-'+(++nMedia))+'.'+(svg?'svg':k);a.textContent='Save';
+  cap.appendChild(a);f.append(el,cap);log.appendChild(f);log.scrollTop=log.scrollHeight;
+  if(k==='wav'&&S.snd!==false)el.play().catch(()=>{});
+}
+function fileWritten(name,bytes){
+  if(/^uiua-modules\//.test(name)||bytes.length>1e6)return;
+  let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{out(`(${name} was written but is not text, so it was not kept)\n`,'mut');return}
+  FILES[name]=text;if(name===cur){ta.value=text;render()}
+  persist();listFiles();
+}
+let worker=null,running=false,t0=0;
+const RUN_ICO='<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>Run';
+const STOP_ICO='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>Stop';
+function setRunning(b){running=b;$('bRun').innerHTML=b?STOP_ICO:RUN_ICO;$('bRun').title=b?'Stop (Esc)':'Run (Ctrl+Enter)'}
+function finish(ok,msg){
+  if(!running)return;
+  setRunning(false);
+  if(worker){const w=worker;worker=null;w.onmessage=null;w.terminate()}
+  const ms=Math.round(performance.now()-t0);
+  if(msg)out(msg+'\n','err');
+  if(ok){out(`— finished in ${ms} ms\n`,'mut');setTimeout(snd.ok,120)}else snd.err();
+  spare=spare||spawn();
+}
+function onMsg(m){
+  if(m.t==='e'){
+    if(m.k==='out')out(m.s);
+    else if(m.k==='err')out(m.s,'err');
+    else if(m.k==='diag')out(m.s,'warn');
+    else if(m.k==='png'||m.k==='gif'||m.k==='wav')media(m.k,m.s,m.b);
+    else if(m.k==='svg')media('svg','',null,m.s);
+    else if(m.k==='file')fileWritten(m.s,m.b||new Uint8Array());
+    else if(m.k==='del'&&m.s in FILES&&!/^uiua-modules\//.test(m.s)){delete FILES[m.s];if(!Object.keys(FILES).length)FILES['main.ua']='';if(m.s===cur)load(Object.keys(FILES)[0]);persist();listFiles()}
+  }
+  else if(m.t==='done')finish(m.ok);
+}
+function stop(){
+  if(!running)return;
+  if(worker){worker.terminate();worker=null}
+  setRunning(false);out('— stopped\n','mut');snd.off();
+  spare=spare||spawn();
+}
+async function run(){
+  if(running){stop();return}
+  snd.run();$('bRun').blur();
+  setRunning(true);t0=performance.now();
+  if(S.clr){log.textContent='';outLen=0;urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}
+  try{await loadEngine()}catch{finish(false);return}
+  if(!running)return;
+  if(S.fmt)applyFormat();
+  persist();
+  const files=Object.assign({},FILES);delete files[cur];
+  const job={t:'run',code:ta.value,name:cur,files,stdin:$('stdin').value};
+  const w=spare||spawn();spare=null;worker=w;t0=performance.now();
+  w.onmessage=e=>{if(worker===w)onMsg(e.data)};
+  w.onerror=e=>{e.preventDefault();if(worker===w)finish(false,'The program crashed: '+(e.message||'unknown error'))};
+  w.postMessage(job);
+}
+$('bRun').onclick=run;$('bClr').onclick=()=>{log.textContent='';outLen=0};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&running&&!document.querySelector('dialog[open]'))stop()});
+$('stdin').value=LS.get('ua.stdin','');$('stdin').addEventListener('input',e=>LS.set('ua.stdin',e.target.value));
+
+/* ---------- Settings ---------- */
+function applySettings(){
+  const dk=S.sys?mq.matches:S.dark,R=document.documentElement;
+  R.dataset.theme=dk?'dark':'light';R.style.colorScheme=dk?'dark':'light';
+  R.style.setProperty('--fs',S.fs+'px');
+  R.dataset.th=dk?S.thD:S.thL;R.classList.toggle('no-crt',!S.crt);
+  const f=FONTS.find(x=>x.id===S.font)||FONTS[0];loadFont(f);
+  R.style.setProperty('--mono',f.id==='uiua386'?f.stack:f.stack.replace(/,?\s*monospace\s*$/,'')+',Uiua386,monospace');
+  R.style.setProperty('--ln',S.ln?'block':'none');
+  $('sThD').value=S.thD;$('sThL').value=S.thL;$('sCrt').checked=S.crt;$('sFont').value=S.font;
+  $('sDark').checked=dk;$('sDark').disabled=S.sys;$('sSys').checked=S.sys;
+  $('sSnd').checked=S.snd;$('sVol').value=S.vol;$('sLn').checked=S.ln;$('sFs').value=S.fs;$('sClr').checked=S.clr;$('sGb').checked=S.gb;$('sFmt').checked=S.fmt;$('gb').classList.toggle('hide',!S.gb);
+  LS.set('ua.settings',S);
+}
+const bind=(id,k,fn)=>$(id).addEventListener('input',e=>{S[k]=fn(e.target);applySettings()});
+bind('sDark','dark',e=>e.checked);bind('sSnd','snd',e=>e.checked);bind('sLn','ln',e=>e.checked);bind('sClr','clr',e=>e.checked);bind('sGb','gb',e=>e.checked);bind('sFmt','fmt',e=>e.checked);
+bind('sSys','sys',e=>{if(!e.checked)S.dark=mq.matches;return e.checked});
+bind('sThD','thD',e=>{if(!S.sys)S.dark=true;return e.value});bind('sThL','thL',e=>{if(!S.sys)S.dark=false;return e.value});bind('sCrt','crt',e=>e.checked);bind('sFont','font',e=>e.value);bind('sVol','vol',e=>+e.value);bind('sFs','fs',e=>+e.value);
+$('sVol').addEventListener('change',()=>snd.click());
+document.querySelectorAll('select').forEach(el=>el.addEventListener('change',()=>snd.on()));
+(mq.addEventListener?mq.addEventListener('change',applySettings):mq.addListener(applySettings));
+$('bSet').onclick=()=>$('dlg').showModal();
+$('bX').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('dlg').close()});
+
+
+
+/* ---------- Help ---------- */
+const SC=[
+['Anywhere',[['M+Enter','Run, or stop a running program'],['Esc','Stop a running program, or close a window'],['Alt+F','Format: turn names into glyphs'],['M+S','Save (downloads the current file)'],['Alt+N','New file'],['Alt+[|Alt+]','Previous / next file'],['M+B','Show or hide the sidebar'],['M+,','Open settings'],['Alt+C','Clear output'],['F1','Open this help']]],
+['In the editor',[['Tab|Shift+Tab','Indent / outdent (works on several selected lines)'],['M+/','Comment or uncomment lines'],['Alt+Up|Alt+Down','Move the line up / down'],['Alt+Shift+Down','Duplicate the line'],['Enter','New line with automatic indent'],['M+Z|M+Shift+Z','Undo / redo']]]];
+const KN={M:MAC?'⌘':'Ctrl',Alt:MAC?'⌥':'Alt',Up:'↑',Down:'↓'};
+const kbdHtml=c=>c.split('|').map(a=>a.split('+').map(x=>`<kbd>${KN[x]||x}</kbd>`).join('')).join(' / ');
+$('scList').innerHTML=SC.map(([h,r])=>`<h4>${h}</h4><table>${r.map(([k,d])=>`<tr><td>${kbdHtml(k)}</td><td>${d}</td></tr>`).join('')}</table>`).join('');
+document.querySelectorAll('#hlp .k').forEach(el=>el.outerHTML=kbdHtml(el.textContent));
+{
+  const CL={Arguments:'Arguments and stack',Constant:'Constants',MonadicPervasive:'Monadic pervasive',DyadicPervasive:'Dyadic pervasive',MonadicArray:'Monadic array',DyadicArray:'Dyadic array',IteratingModifier:'Iterating modifiers',MappingModifier:'Mapping modifiers',InversionModifier:'Inversion modifiers',OtherModifier:'Other modifiers',Sys:'System functions'};
+  const groups=new Map();PRIMS.forEach(p=>{const c=CL[p.class]||'More functions';if(!groups.has(c))groups.set(c,[]);groups.get(c).push(p)});
+  const order=[...Object.values(CL).filter(c=>c!=='System functions'),'More functions','System functions'];
+  const rows=order.filter(c=>groups.has(c)).map(c=>`<tr class=gh><td colspan=3><h4>${c}</h4></td></tr>`+groups.get(c).map(p=>
+    `<tr data-k="${esc((p.glyph||'')+' '+p.name+' '+(p.ascii||'')+' '+p.doc).toLowerCase()}"><td class=${p.kind}>${esc(p.glyph||'')}</td><td class=nm>${esc(p.name)}${p.exp?' <small class=mut>experimental</small>':''}</td><td>${esc(p.doc)}</td></tr>`).join('')).join('');
+  $('prims').innerHTML=rows;
+  $('pq').addEventListener('input',e=>{
+    const q=e.target.value.trim().toLowerCase();
+    $('prims').querySelectorAll('tr').forEach(r=>{r.hidden=q?(r.classList.contains('gh')||!r.dataset.k.includes(q)):false});
+  });
+}
+document.querySelectorAll('#hlp .tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#hlp .tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('#hlp .hb').forEach(p=>p.hidden=p.id!==b.dataset.p);
+});
+$('bHelp').onclick=()=>$('hlp').showModal();$('bHX').onclick=()=>$('hlp').close();
+$('hlp').addEventListener('click',e=>{if(e.target.id==='hlp')$('hlp').close()});
+
+/* ---------- Init ---------- */
+applySettings();
+ta.value=FILES[cur];$('fname').value=cur;render();listFiles();
+loadEngine();
+document.fonts&&document.fonts.load('16px Uiua386').then(render,()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[package]
+name = "uiua_web"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+uiua = { version = "=0.19.1", default-features = false, features = ["web", "ga", "gif", "apng", "image", "audio_encode", "csv", "json5", "fft", "compress"] }
+wasm-bindgen = "0.2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde_json = "1"
+getrandom = { version = "0.4", features = ["wasm_js"] }
+web-sys = { version = "0.3", features = ["Performance"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
